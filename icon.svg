@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="GTA VI Chapter 1 Companion Icon">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0e17" />
+      <stop offset="55%" stop-color="#191636" />
+      <stop offset="100%" stop-color="#3a1237" />
+    </linearGradient>
+    <linearGradient id="sunGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff4d94" />
+      <stop offset="55%" stop-color="#ff8a4c" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+    <linearGradient id="viGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00d4ff" />
+      <stop offset="100%" stop-color="#ff4d94" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bgGrad)" />
+  <circle cx="256" cy="238" r="144" fill="url(#sunGrad)" opacity="0.92" />
+  <!-- Sunset horizon bars -->
+  <rect x="108" y="254" width="296" height="10" rx="5" fill="#121726" opacity="0.88" />
+  <rect x="122" y="280" width="268" height="12" rx="6" fill="#121726" opacity="0.92" />
+  <rect x="142" y="308" width="228" height="14" rx="7" fill="#121726" opacity="0.95" />
+  <!-- Palm silhouette -->
+  <path d="M96 420 Q138 320 156 244 Q124 236 92 250 Q126 218 158 228 Q132 184 96 186 Q140 168 172 214 Q188 172 222 162 Q196 196 184 226 Q226 216 250 236 Q210 236 182 246 Q164 334 140 420 Z" fill="#0b0e17" opacity="0.9" />
+  <!-- Stylized VI emblem -->
+  <text x="272" y="256" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="148" letter-spacing="-6" fill="#0b0e17" opacity="0.45">VI</text>
+  <text x="268" y="250" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="148" letter-spacing="-6" fill="#ffffff">VI</text>
+  <!-- Bottom badge -->
+  <rect x="136" y="360" width="240" height="58" rx="29" fill="#0b0e17" stroke="url(#viGrad)" stroke-width="4" />
+  <text x="256" y="399" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="28" letter-spacing="3" fill="#00d4ff">CH.1 • 100%</text>
+</svg>

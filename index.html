@@ -1,0 +1,2813 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="vice">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GTA VI Ch.1" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b0e17" id="meta-theme-color" />
+  <title>GTA VI — Chapter 1 Companion (100% Guide)</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e17'/%3E%3Ccircle cx='32' cy='30' r='18' fill='%23ff4d94'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='900' font-size='26' fill='%23ffffff'%3EVI%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <style>
+    :root,
+    html[data-theme="vice"] {
+      --bg: #0b0e17;
+      --surface: #121726;
+      --surface-2: #192136;
+      --border: #26324d;
+      --border-soft: #1e273d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #ff4d94;
+      --primary-fg: #ffffff;
+      --accent: #00d4ff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f43f5e;
+      --rose: #f472b6;
+      color-scheme: dark;
+    }
+
+    html[data-theme="slate"] {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1f242e;
+      --border: #2d3545;
+      --border-soft: #252c3a;
+      --text: #f1f5f9;
+      --muted: #9ca3af;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --accent: #38bdf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --rose: #f472b6;
+      color-scheme: dark;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #db2777;
+      --primary-fg: #ffffff;
+      --accent: #0284c7;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --rose: #be185d;
+      color-scheme: light;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, select, label {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .hidden { display: none !important; }
+
+    /* Layout Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    /* Sticky Portrait / Mobile Top Header */
+    .mobile-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-compact {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tab-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .tab-strip::-webkit-scrollbar { height: 4px; }
+    .tab-strip::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--muted) 35%, transparent);
+      border-radius: 999px;
+    }
+
+    /* Desktop / Tablet Landscape Left Sidebar Rail */
+    .sidebar-rail {
+      display: none;
+    }
+
+    .main-pane {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 960px) {
+      .app-shell {
+        flex-direction: row;
+        align-items: stretch;
+      }
+      .mobile-topbar {
+        display: none;
+      }
+      .sidebar-rail {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        width: 276px;
+        flex-shrink: 0;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        background-color: var(--surface);
+        border-right: 1px solid var(--border);
+        padding: 18px 14px;
+      }
+      .main-pane {
+        padding: 20px 24px 56px;
+        gap: 16px;
+      }
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .subcard {
+      background-color: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      padding: 12px;
+    }
+
+    /* Buttons & Tap Targets (>=44px friendly) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background-color: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:hover { border-color: color-mix(in srgb, var(--primary) 50%, var(--border)); }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { filter: brightness(1.06); border-color: var(--primary); }
+
+    .btn-accent {
+      background-color: color-mix(in srgb, var(--accent) 16%, transparent);
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+    }
+
+    .btn-danger {
+      background-color: color-mix(in srgb, var(--error) 12%, transparent);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 40%, transparent);
+    }
+
+    .btn-danger-solid {
+      background-color: var(--error);
+      color: #ffffff;
+      border-color: var(--error);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-pill:hover {
+      background-color: var(--surface-2);
+      color: var(--text);
+    }
+    .nav-pill.active {
+      background-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .sidebar-rail .nav-pill {
+      width: 100%;
+      text-align: left;
+    }
+
+    /* Segmented Theme Switcher */
+    .theme-seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background-color: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .theme-seg button {
+      min-height: 36px;
+      border: 0;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .theme-seg button.active {
+      background-color: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background-color: color-mix(in srgb, var(--muted) 22%, transparent);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    /* Companion Next-Up & Cutoff Strip */
+    .companion-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 720px) {
+      .companion-grid {
+        grid-template-columns: 1.25fr 1fr;
+      }
+    }
+
+    .companion-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    /* Checkable Rows & Checkboxes */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background-color: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+    }
+    .check-row:hover {
+      border-color: var(--border);
+    }
+    input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 1px 0 0;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .done-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Spoiler Mask */
+    .spoiler-mask {
+      filter: blur(5px);
+      user-select: none;
+      cursor: pointer;
+      padding: 0 5px;
+      border-radius: 4px;
+      background-color: color-mix(in srgb, var(--text) 14%, transparent);
+      transition: filter 0.16s ease, background-color 0.16s ease;
+    }
+    .spoiler-mask.revealed,
+    body:not(.spoiler-safe) .spoiler-mask {
+      filter: none;
+      user-select: auto;
+      background-color: color-mix(in srgb, var(--warning) 16%, transparent);
+    }
+
+    /* Grids & Tables */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 600px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 13px;
+      vertical-align: top;
+    }
+    th {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    tr:last-child td { border-bottom: 0; }
+
+    /* Search & Filter Strip */
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .search-input::placeholder { color: var(--muted); }
+
+    .filter-pill {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background-color: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    /* Quick Codes & Controls Slide-Over Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: flex-end;
+    }
+    .drawer-panel {
+      width: min(440px, 100vw);
+      height: 100%;
+      overflow-y: auto;
+      background-color: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 18px 16px calc(24px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .code-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 11px;
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .code-digits {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    /* Inline Alerts */
+    .callout {
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .svg-scroll {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    /* Print Support */
+    @media print {
+      .no-print, .sidebar-rail, .mobile-topbar, .drawer-backdrop { display: none !important; }
+      .main-pane { max-width: 100%; padding: 0; }
+      .collapsible-body { display: block !important; }
+      .card, .subcard { break-inside: avoid; }
+      .spoiler-mask { filter: none !important; }
+    }
+  </style>
+</head>
+<body class="spoiler-safe">
+  <div class="app-shell">
+    <!-- Tablet Portrait / Mobile Sticky Top Header -->
+    <header class="mobile-topbar no-print">
+      <div class="topbar-row">
+        <div class="brand-compact">
+          <svg viewBox="0 0 64 64" class="brand-icon" aria-hidden="true">
+            <defs>
+              <linearGradient id="bBg1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0b0e17" />
+                <stop offset="100%" stop-color="#3a1237" />
+              </linearGradient>
+              <linearGradient id="bSun1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ff4d94" />
+                <stop offset="100%" stop-color="#fbbf24" />
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="14" fill="url(#bBg1)" />
+            <circle cx="32" cy="31" r="20" fill="url(#bSun1)" opacity="0.92" />
+            <rect x="13" y="34" width="38" height="3" rx="1.5" fill="#121726" opacity="0.9" />
+            <rect x="16" y="40" width="32" height="3" rx="1.5" fill="#121726" opacity="0.92" />
+            <text x="32" y="40" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="28" fill="#ffffff">VI</text>
+          </svg>
+          <div style="min-width:0;">
+            <div class="brand-title">GTA VI — Ch. 1 Companion</div>
+            <div class="brand-sub tabular-nums" id="mobile-progress-sub">0 / 150 (0%)</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="mobile-codes-btn" class="btn btn-accent btn-sm">Codes</button>
+          <button type="button" id="mobile-settings-btn" class="btn btn-sm">Tools</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="mobile-progress-bar" class="progress-fill" style="width:0%;"></div>
+      </div>
+
+      <div id="mobile-tools-drawer" class="hidden" style="padding: 8px 0 4px; display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+          <button type="button" class="btn btn-sm js-spoiler-btn"></button>
+          <div class="theme-seg js-theme-seg" role="group" aria-label="Theme"></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button type="button" class="btn btn-sm js-export-btn">Export JSON</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            Import JSON
+            <input type="file" accept="application/json,.json" class="hidden js-import-input" />
+          </label>
+          <button type="button" class="btn btn-sm js-print-btn">Print / PDF</button>
+          <button type="button" class="btn btn-danger btn-sm js-reset-btn">Reset</button>
+        </div>
+      </div>
+
+      <nav aria-label="Sections" class="tab-strip js-nav-strip"></nav>
+    </header>
+
+    <!-- Tablet Landscape / Desktop Sidebar Navigation Rail -->
+    <aside class="sidebar-rail no-print" aria-label="Companion Navigation">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <svg viewBox="0 0 64 64" class="brand-icon" style="width:42px; height:42px;" aria-hidden="true">
+          <defs>
+            <linearGradient id="bBg2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0b0e17" />
+              <stop offset="100%" stop-color="#3a1237" />
+            </linearGradient>
+            <linearGradient id="bSun2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff4d94" />
+              <stop offset="100%" stop-color="#fbbf24" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="url(#bBg2)" />
+          <circle cx="32" cy="31" r="20" fill="url(#bSun2)" opacity="0.92" />
+          <rect x="13" y="34" width="38" height="3" rx="1.5" fill="#121726" opacity="0.9" />
+          <rect x="16" y="40" width="32" height="3" rx="1.5" fill="#121726" opacity="0.92" />
+          <text x="32" y="40" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="28" fill="#ffffff">VI</text>
+        </svg>
+        <div>
+          <div style="font-size:15px; font-weight:800; line-height:1.2;">GTA VI • Ch. 1</div>
+          <div style="font-size:12px; color:var(--muted);">Just Like Paradise</div>
+        </div>
+      </div>
+
+      <div class="subcard" style="display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px;">
+          <span style="font-weight:700;">100% Ch. 1 Progress</span>
+          <span id="rail-progress-text" class="mono tabular-nums" style="font-weight:700; color:var(--accent);">0/150</span>
+        </div>
+        <div class="progress-track">
+          <div id="rail-progress-bar" class="progress-fill" style="width:0%;"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted);">
+          <span id="rail-missions-mini">Missions: 0/23</span>
+          <span id="rail-cutoffs-mini">Cutoffs: 0/28</span>
+        </div>
+      </div>
+
+      <button type="button" id="rail-codes-btn" class="btn btn-accent" style="width:100%;">
+        Quick Codes &amp; Controls
+      </button>
+
+      <nav class="js-nav-rail" style="display:flex; flex-direction:column; gap:4px; flex:1;"></nav>
+
+      <div style="border-top:1px solid var(--border-soft); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:12px; font-weight:700; color:var(--muted);">Theme</div>
+        <div class="theme-seg js-theme-seg" role="group" aria-label="Theme"></div>
+
+        <button type="button" class="btn btn-sm js-spoiler-btn" style="width:100%;"></button>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+          <button type="button" class="btn btn-sm js-export-btn">Export</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            Import
+            <input type="file" accept="application/json,.json" class="hidden js-import-input" />
+          </label>
+          <button type="button" class="btn btn-sm js-print-btn">Print/PDF</button>
+          <button type="button" class="btn btn-danger btn-sm js-reset-btn">Reset</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Scrollable Content -->
+    <main class="main-pane">
+      <div id="status-banner" class="hidden"></div>
+
+      <!-- Always-Live Tablet Companion Strip: Next Up + Cutoff Radar -->
+      <section id="companion-strip" class="companion-grid no-print" aria-label="Live Play Tracker"></section>
+
+      <!-- Active View -->
+      <div id="main-content" style="display:flex; flex-direction:column; gap:14px;">
+        <noscript>
+          <div class="card" style="border-left: 4px solid var(--warning); display:flex; flex-direction:column; gap:12px;">
+            <div>
+              <h2 style="margin:0; font-size:18px; font-weight:800; color:var(--warning);">Interactive Features Paused (JavaScript Disabled)</h2>
+              <p style="margin:6px 0 0; font-size:14px; color:var(--muted);">
+                If you opened this file inside Apple&rsquo;s <strong>Files Quick Look</strong> on iPad/iPhone, iPadOS disables JavaScript on local <span class="mono">.html</span> previews. To unlock all 7 interactive tabs, search, Spoiler-Safe mode, and 150 trackable checkboxes:
+              </p>
+              <ul style="margin:8px 0 0; padding-left:20px; font-size:13px; color:var(--text); display:flex; flex-direction:column; gap:4px;">
+                <li><strong>On iPad / iPhone (Local):</strong> Tap <strong>Share</strong> &rarr; open in a JS-enabled viewer app such as <em>HTML Viewer Q</em>, <em>Documents by Readdle</em>, or <em>Koder</em>.</li>
+                <li><strong>On Android Tablet:</strong> Open this file directly in <em>Chrome</em>.</li>
+                <li><strong>For Native iPad Safari + Add to Home Screen:</strong> Drop this file onto <em>Netlify Drop</em> (app.netlify.com/drop) or publish via <em>GitHub Pages</em>.</li>
+              </ul>
+            </div>
+
+            <div class="grid-2">
+              <div class="subcard" style="display:flex; flex-direction:column; gap:6px;">
+                <strong style="font-size:14px; color:var(--accent);">Chapter 1 Codes Quick Card</strong>
+                <div style="font-size:13px;"><span class="mono" style="font-weight:800; color:var(--accent);">0420</span> &mdash; Moonstone Boutique Back-Room Acid Lab (<em>Lab Fees</em>)</div>
+                <div style="font-size:13px;"><span class="mono" style="font-weight:800; color:var(--accent);">7700</span> &mdash; Brian&rsquo;s Lockup Strong Box (<em>Lab Fees</em>)</div>
+                <div style="font-size:13px;"><span class="mono" style="font-weight:800; color:var(--accent);">6769</span> &mdash; Sunrise RV Park Dock Warehouse Safe</div>
+                <div style="font-size:13px;"><span class="mono" style="font-weight:800; color:var(--accent);">00-00-02</span> &mdash; Dr. Merle #NOFLUSHERS Code (<em>The Final Flush</em>)</div>
+              </div>
+
+              <div class="subcard" style="display:flex; flex-direction:column; gap:6px;">
+                <strong style="font-size:14px; color:var(--error);">4 Critical Cutoff Warnings</strong>
+                <div style="font-size:13px;"><strong>1. Before <em>Coming Home</em>:</strong> Finish all 5 House Repairs, <em>Just a Scratch</em>, &amp; all 5 Lucia&rsquo;s Release tasks (especially the <strong>$475 Necklace</strong>).</div>
+                <div style="font-size:13px;"><strong>2. Before <em>Swamped</em>:</strong> Sell all carried narcotics (<em>Find the Lost Drugs</em> / Hideouts) to <strong>Donnie&rsquo;s Trailer</strong>.</div>
+                <div style="font-size:13px;"><strong>3. During <em>Don Gone</em>:</strong> Loot <strong>Donnie&rsquo;s H&amp;L .38</strong> from the red &rsquo;85 Blista trunk before burning/sinking it.</div>
+                <div style="font-size:13px;"><strong>4. Before <em>Tourist Trap</em> (Point of No Return):</strong> Save Slot 5, move <strong>$5,000</strong> to <strong>BuckMe Family Savings</strong>, read all <strong>5 House Magazines</strong>, do <strong>Meditation #1</strong>, &amp; finish <strong>Shirley&rsquo;s</strong> jobs.</div>
+              </div>
+            </div>
+          </div>
+        </noscript>
+      </div>
+    </main>
+  </div>
+
+  <!-- One-Tap Quick Codes & Controls Slide-Over Drawer -->
+  <div id="codes-drawer" class="drawer-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid var(--border-soft); padding-bottom:12px;">
+        <div>
+          <h2 id="drawer-title" style="margin:0; font-size:17px; font-weight:800;">Quick Codes &amp; Controls</h2>
+          <div style="font-size:12px; color:var(--muted);">Instant tablet reference while playing</div>
+        </div>
+        <button type="button" id="close-drawer-btn" class="btn btn-sm">Close</button>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em;">Safe, Keypad &amp; Secret Codes</div>
+        <div id="drawer-codes-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em;">Essential 100% Controls</div>
+        <div class="subcard" style="font-size:13px; display:flex; flex-direction:column; gap:8px;">
+          <div><strong>WAiNK Scan (Cars &amp; Landmarks):</strong> <span style="color:var(--muted);">Hold <span class="mono">D-Pad Up</span> &rarr; aim &rarr; press <span class="mono">R1 / RB</span></span></div>
+          <div><strong>Study Animals (Binoculars):</strong> <span style="color:var(--muted);">Select via <span class="mono">L1 / LB</span> &rarr; zoom <span class="mono">D-Pad Up</span> &rarr; hold <span class="mono">R1 / RB</span></span></div>
+          <div><strong>Quick Criminal Profile Check:</strong> <span style="color:var(--muted);">Hold <span class="mono">D-Pad Right</span> to inspect portrait icon</span></div>
+          <div><strong>Focus Vision:</strong> <span style="color:var(--muted);">Highlights evidence in <em>Don Gone</em> &amp; white fish ripples</span></div>
+          <div><strong>Fishing Reeling Accessibility:</strong> <span style="color:var(--muted);"><em>Settings &rarr; Gameplay &rarr; Accessibility</em> to swap stick-spin to tap/hold</span></div>
+        </div>
+      </div>
+
+      <div id="drawer-cutoff-summary" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    const STORAGE_KEY = "gtavi_ch1_tablet_companion_v1";
+
+    const THEME_META = {
+      vice: "#0b0e17",
+      slate: "#0f1115",
+      light: "#f8fafc"
+    };
+
+    const TABS = [
+      { id: "overview", label: "Overview & Roadmap" },
+      { id: "walkthrough", label: "Main Walkthrough (23)" },
+      { id: "missables", label: "Missables & Cutoffs" },
+      { id: "sidequests", label: "Side Quests & Strangers" },
+      { id: "arsenal", label: "Weapons, Hideouts & Codes" },
+      { id: "systems", label: "Systems & Economy" },
+      { id: "completion100", label: "100% Roadmap & Trophies" }
+    ];
+
+    const CHAPTER_STATS = [
+      { label: "Main Missions", value: "23", sub: "Prologue to Discharge Time (~4-8 hrs story; 12-20 hrs full Ch 1)" },
+      { label: "Cutoff Gates", value: "4", sub: "Coming Home, Swamped, Don Gone & Tourist Trap" },
+      { label: "Missable Trophies", value: "0*", sub: "*Do Meditation #1 on Jason's deck for Positive Mental Attitude" },
+      { label: "Replay & Gold Medals", value: "None", sub: "15 manual save slots — keep backups before key cutoffs" }
+    ];
+
+    const MISSION_COUNT_NOTE = "Why mission counts vary across guides: IGN counts 23 core story missions (matching 01. Prologue through 23. Discharge Time). Games.gg lists 22 by folding Building a Life into Clear Skies' transition. PowerPyx lists 25 by counting Buck Me sub-tasks (Deposit Cash Into BuckMe, Save for the Future) and optional Donnie's Lost Drugs inline.";
+
+    const MAP_ICONS = [
+      { type: "Pink icon, black letters", meaning: "Main Story Mission (required for story progression)" },
+      { type: "Black icon, pink letters", meaning: "Optional Side Mission / Strangers & Freaks" },
+      { type: "Purple icon", meaning: "Side Tasks, Exploration, Meditations & Kenton Dive Sites" },
+      { type: "Hourglass icon", meaning: "Time-Sensitive / Missable Task — complete immediately before advancing" },
+      { type: "Story Book button (Map)", meaning: "Opens pending Story & Optional mission dropdown with objective tracking" }
+    ];
+
+    const SAVE_STRATEGY = [
+      { slot: "Slot 1", when: "After Gone Fishing", why: "Baseline Key Lento free roam save with safehouse unlocked." },
+      { slot: "Slot 2", when: "Before Coming Home", why: "Safety archive for all 5 House Repairs & Lucia's Release tasks." },
+      { slot: "Slot 3", when: "Before Swamped", why: "Last save while Donnie's Fence (higher narcotics pay) is open." },
+      { slot: "Slot 4", when: "Start of Don Gone", why: "Insurance for grabbing missable Donnie's H&L .38 before burning car." },
+      { slot: "Slot 5", when: "Before Tourist Trap (NEVER OVERWRITE)", why: "Permanent Chapter 1 Point of No Return archive." }
+    ];
+
+    const PONR_LEDGER = {
+      keep: [
+        { item: "Money in BuckMe Family Savings", note: "Kept in full up to the $5,000 Chapter 1 goal (Buckin' Broke tier)." },
+        { item: "Jason & Lucia Relationship Level", note: "All hearts earned carry into Chapter 2 (aim for Crazy in Love 3/4)." },
+        { item: "Unique Weapons Collected", note: "Permanently registered to Weapon Lockers (e.g., Donnie's H&L .38, Assassin Nipper .38)." },
+        { item: "100% Checklist & Trophy Progress", note: "Scanned WAiNK vehicles/locations, studied animals, hideouts & collectibles persist." }
+      ],
+      lose: [
+        { item: "Wallet Cash & Floor Stash Cash", note: "Lost on lock-in. Recovery note: return later in free roam to lift burned bedroom floorboards for Jason's old photos & a $5,000 Rainy Day Fund." },
+        { item: "BuckMe Checking Account Balance", note: "Cal empties Checking in Home Sweet Home to guarantee Jason's hospital bills — transfer to Family Savings or spend first!" },
+        { item: "Jason's House in Key Lento", note: "Destroyed in Home Sweet Home; 5 House Magazines inside become inaccessible." },
+        { item: "Personal Vehicles (incl. '70 Ganado & Ultimate Edition cars)", note: "Lost at end of Ch 1. Recovery note: recover Jason's '70 Ganado + Brian's 1922 pistol at Brian's Hamlet garage after finishing the story." },
+        { item: "Jason's Fitness Gains", note: "Drops temporarily while recovering from surgery early in Chapter 2." },
+        { item: "Chapter 1 Exclusives & Fences", note: "Shirley's 2 jobs, Meditation #1, Find/Donnie's Lost Drugs, Brian's & Donnie's fences." },
+        { item: "Temporary Pauses (Return Later)", note: "Kenton's dives, Cal's fishing & Kingfishers hideouts vanish briefly, then return later in the story." }
+      ]
+    };
+
+    const MISSIONS = [
+      {
+        id: "m01", num: "01", phase: "Phase I: Arrival & Key Lento Hustle",
+        title: "Prologue", mapName: "Auto-Start (New Game)",
+        character: "Lucia", badges: ["Mandatory"],
+        synopsis: "Vice City robbery flashback two years prior and Lucia's supervised release interview at Hamlet Correctional.",
+        objectives: [
+          "Follow the prison guard through the cell block to Counselor Gates' office.",
+          "In the flashback, leave the coffee shop and walk next door into the MoneyShift cash store.",
+          "Aim your weapon at the teller using the on-screen threaten prompt and grab the cash.",
+          "Fight off the customer who grabs Lucia from behind using the melee prompt, then flee the store.",
+          "Escape the Wanted Level: exit the red-and-blue search perimeter via back alleys or water (hold swim-faster).",
+          "Once the heat cools (remember police still have your description), return to the coffee shop.",
+          "Back in Gates' office, Lucia names Jason Duval for her supervised release plan, launching Chapter 1."
+        ],
+        rewards: "Unlocks Chapter 1: Just Like Paradise",
+        tips: "First tutorial on breaking line of sight and understanding police descriptions."
+      },
+      {
+        id: "m02", num: "02", phase: "Phase I: Arrival & Key Lento Hustle",
+        title: "Gone Fishing", mapName: "Auto-Start (Mariana County)",
+        character: "Jason", badges: ["Trophy", "Missable Loot"],
+        synopsis: "Jason and Cal run boat recovery for Donnie's plane drop until the Kingfishers spring an ambush in Pelican Valley.",
+        objectives: [
+          "Pilot the boat with Cal beneath Donnie's plane and slow down near each of the 3 water drops so Cal can hook them (hold sharp-turn button if you overshoot).",
+          "Follow Donnie to the swamp and use Binoculars to observe the deal under the 'Welcome to Paradise' sign.",
+          "Dock and sneak crouched through Sunrise RV Park camp to the shack beside the wind turbine (west side).",
+          "Free Donnie inside the shack and pick up the Zombix health item he points out.",
+          "Fight back through the camp trailers to the seaplane on the water using cover.",
+          "MISSABLE OPTIONAL: Crack the locked cash in the camp trailer before boarding the seaplane — once you fly off, it's gone.",
+          "Take off in the seaplane, descend using brake, taxi into Brian's marina, then drive Cal home in Jason's '70 Ganado and enter Jason's Key Lento safehouse."
+        ],
+        rewards: "Unlocks Key Lento Safehouse (Bed, Floor Stash, Wardrobe, Fridge, Dolores the snake), Donnie's cut in your outside mailbox, Trophy: Just Like Paradise (Bronze / 5G)",
+        tips: "Check your mailbox outside Jason's house right after finishing to collect Donnie's skimmed cash cut! Missions 03–07 unlock in parallel right after."
+      },
+      {
+        id: "m03", num: "03", phase: "Phase I: Arrival & Key Lento Hustle",
+        title: "Gear Up", mapName: "Pick Up Another Gun",
+        character: "Jason", badges: ["Combat", "Free Weapon"],
+        synopsis: "Buy your first discounted longarm at Chuck's Tackle & Shot and survive a Kingfishers parking-lot retaliation.",
+        objectives: [
+          "Bring $350-$450 cash (withdraw from Jason's bedroom floor stash if needed) and drive to Chuck's Tackle & Shot in Key Lento.",
+          "Focus on Andrew at the counter (L2/LT), talk, and open Weapons & Mods → Longarms.",
+          "Buy and equip a LONGARM (sidearms/attachments will NOT advance the mission): Fortune & Son Moreland 850 shotgun ($350, reg $700) or Hawk & Little Mediator tactical rifle ($450, reg $900).",
+          "Exit the store when 'Leave when ready' appears and immediately open the Weapon Wheel (L1/LB) to equip your new longarm.",
+          "Defeat the 3 Kingfishers attackers in the parking lot, loot bodies for cash/ammo/Zombix, and pick up the dropped WCR1 Compact Revolver on the ground.",
+          "Drive away in your '70 Ganado while finishing Jason's warning call to Donnie."
+        ],
+        rewards: "Discounted longarm, Weapon Locker & trunk loadout tutorial (2 sidearms + 2 longarms), looted WCR1 Compact Revolver",
+        tips: "Attachments are optional here — save extra cash for Just a Scratch ($100) and Lucia's Necklace ($475)."
+      },
+      {
+        id: "m04", num: "04", phase: "Phase I: Arrival & Key Lento Hustle",
+        title: "Just a Scratch", mapName: "Fix Your Car",
+        character: "Jason", badges: ["Relationship +"],
+        synopsis: "Restore Jason's battered '70 Ganado at Coastal Auto Care and unlock Joey's free towing and delivery service.",
+        objectives: [
+          "Bring at least $100 cash and drive the '70 Ganado to Coastal Auto Care (green roller door, red awning, 'Oil Change' wall) in Key Lento.",
+          "Talk to Joey, pull inside, and accept the free basic repair.",
+          "Open Performance → Full Engine and purchase Stock Engine (Restore) for $100 (you can skip the separate $50 Restore Engine Bay option).",
+          "Open Cosmetics → Respray and select a color from the first page — it is 100% FREE during this mission only (Ultimate Edition players also see 1 free Pro Build).",
+          "Pull out of the shop and hear Joey's offer to tow, deliver, or repair the Ganado on Brian's account."
+        ],
+        rewards: "Restored & repainted '70 Ganado, Relationship + ('Lucia will appreciate this'), Joey added to Phone Contacts",
+        tips: "Take your time choosing your free respray tab (black, gray, white, red, blue, green) — all future resprays cost cash."
+      },
+      {
+        id: "m05", num: "05", phase: "Phase I: Arrival & Key Lento Hustle",
+        title: "Lab Fees", mapName: "Collect Brian's Rent",
+        character: "Jason", badges: ["Safe Code", "Fence Unlock"],
+        synopsis: "Shake down Moonstone Boutique, raid its back-room acid lab with code 0420, and unlock Brian's 7700 lockup.",
+        objectives: [
+          "Drive to Moonstone Boutique at the back of the Key Lento art market ('T-shirts 2 for 1' sign) and call Brian.",
+          "Confront the clerk about rent; when he swings, knock him down in a fistfight (do NOT shoot up the store if keeping a Professional profile).",
+          "Get keypad code 0420 (saved to phone notes) and enter the back-room acid lab.",
+          "Grab the acid bag, then go into the side room: break open the cash box on the shelf for $150 and grab the loose $27 beside it (+ register cash).",
+          "Call Brian, stash the bag in your trunk if desired, and drive to Brian's Lockup (plain blue door beside Isla Tropical private club).",
+          "Enter keypad code 7700, place the acid in the strong box ($600 goods value), and text Brian."
+        ],
+        rewards: "$177+ looted cash, $600 acid payout later, Unlocks Brian's Fence (Very Low rates, Ch 1 only)",
+        tips: "Remember both codes saved in Notes: 0420 (Boutique Lab) and 7700 (Brian's Lockup)."
+      },
+      {
+        id: "m06", num: "06", phase: "Phase I: Arrival & Key Lento Hustle",
+        title: "Unwanted Attention", mapName: "Go See Cal",
+        character: "Jason", badges: ["App Unlock"],
+        synopsis: "Infiltrate the Hamlet police impound with Cal, steal a red Imponte Phoenix, respray it, and lose police heat.",
+        objectives: [
+          "Meet Cal fishing by the water and drive his truck to the Hamlet police impound.",
+          "Stay crouched behind parked vehicles, wait for patrolling officers to turn away, and find the red Imponte Phoenix near the tow trucks at the back.",
+          "Drive out carefully without wrecking the Phoenix (wrecking it fails the mission).",
+          "Lose the Wanted Level either by hiding outside the search zone or taking a FREE respray at the nearby Hamlet Pay 'n' Spray so cops stop hunting a red Phoenix.",
+          "Deliver the car gently to Brian's garage in Hamlet, collect $150 cash in the back, and buy a fresh outfit at the gun store."
+        ],
+        rewards: "$150 cash, Unlocks Police Scanner phone app, Clothing Heat tutorial",
+        tips: "Post-story tip: After beating the game, Jason's '70 Ganado and Brian's 1922 pistol can be claimed from this Hamlet garage."
+      },
+      {
+        id: "m07", num: "07", phase: "Phase I: Arrival & Key Lento Hustle",
+        title: "Pipework", mapName: "Collect Mandy's Rent",
+        character: "Jason", badges: ["Choice", "Missable Loot"],
+        synopsis: "Fix tenant Mandy's kitchen sink in Key Lento while navigating her advances and picking up a Macizo Cigar.",
+        objectives: [
+          "Drive to Mandy's light-blue house (white fence, crab on wall) and follow her inside.",
+          "Ask about the plunger while she talks, then grab it beside the toilet in the bathroom across the hall.",
+          "Plunge the kitchen sink (Right Stick / R3), then crawl under the sink and press R2/RT to wrench the pipe.",
+          "Dialogue choice (Interrupt / Provoke / Defuse): dialogue flavor only — Mandy pays Brian's rent mid-repair either way and you cannot sleep with her.",
+          "When she storms out and throws her dad's cigar box into the street, walk over and pick up the Macizo Cigar before leaving."
+        ],
+        rewards: "Macizo Cigar pickup (easy to miss in street while neighbor Bert yells)",
+        tips: "Always grab the Macizo Cigar off the asphalt before driving away."
+      },
+      {
+        id: "m08", num: "08", phase: "Phase II: Connections & Pre-Release Prep",
+        title: "Hey Arnold!", mapName: "Meet Brian",
+        character: "Jason", badges: ["Choice"],
+        synopsis: "Track down Brian's rogue broker Arnold on Maroon Key and make Chapter 1's biggest Criminal Profile decision.",
+        objectives: [
+          "Meet Brian at the Crastenburg Hotel pool bar, drive his truck to One Stop Liquor in Key Lento to grab Cal.",
+          "Drive south down the causeway toward Maroon Key's giant radar aerostat and locate Arnold in the pink search zone.",
+          "After negotiations collapse, chase Arnold's car across the sand and roads (fire only on straights, aim for tires or his crew).",
+          "When Arnold bails on foot, sprint and use lock-on to corner him at the end of the dock.",
+          "CRITICAL CHOICE: Kill or Spare Arnold. SPARE him to preserve a Professional criminal profile (best ending path); killing pushes Hardened.",
+          "Return to Brian's pool party to meet treasure hunter Kenton Rees."
+        ],
+        rewards: "Unlocks Kenton contact and Island Dreams",
+        tips: "Sparing Arnold keeps Jason Restrained/Professional and leaves room for Arnold to reappear later."
+      },
+      {
+        id: "m09", num: "09", phase: "Phase II: Connections & Pre-Release Prep",
+        title: "Island Dreams", mapName: "Work for Kenton",
+        character: "Jason", badges: ["Choice", "Side Activity Unlock"],
+        synopsis: "Posing as a bachelor-party dive guide off Gambit Bay, use the metal detector for Spanish gold and fend off a shark.",
+        objectives: [
+          "Visit Kenton's Island Dreams shop in Key Lento, meet the bachelor party on the dock, and pilot the dive boat out to Gambit Bay.",
+          "Suit up with your dive buddy Kyle and lead the party through the reef trench to the wreck.",
+          "Equip the Metal Detector from the weapon wheel: hold aim to follow the proximity light and dig up all 3 treasures (including Spanish doubloons).",
+          "When a shark attacks, switch to the Speargun and hit the shark twice to save Dobbs (losing Dobbs only changes ending dialogue, same $400 payout).",
+          "Bluff past Kenton's maritime rival at the surface and return to dock."
+        ],
+        rewards: "$400 cash, Unlocks Kenton's 7 Shipwreck Dive Sites (5/7 needed for 100%)",
+        tips: "Once free roam resumes, Kenton's purple chest markers appear around the Keys — check Side Quests for every treasure list."
+      },
+      {
+        id: "m10", num: "10", phase: "Phase II: Connections & Pre-Release Prep",
+        title: "Feng Shui", mapName: "Meet Cal",
+        character: "Jason", badges: ["Unlock"],
+        synopsis: "Jason and Cal rearrange the Key Lento house, play two mini-games on the couch, and unlock Lucia's pre-release tasks.",
+        objectives: [
+          "Drive home, grab 2 beers from the kitchen fridge, and join Cal on the couch.",
+          "Follow Cal's prompts to move the TV, carefully nudge the coffee table until Cal approves, turn the couch, and move the chair under the window.",
+          "Play Cal's friend's black-and-white horror game and Street Trash III: Dezombifier (neither can be lost; cutscene triggers automatically).",
+          "Finish the heart-to-heart talk; the next morning Lucia calls about her imminent release."
+        ],
+        rewards: "Unlocks 5 Lucia's Release Optional Tasks, Paint Wall repair, and Cal's 'Catch a Bigger Fish' challenge text",
+        tips: "CUTOFF WARNING NEXT: Before triggering Coming Home, complete all 5 House Repairs, all 5 Lucia's Release errands (especially the $475 Necklace!), and Just a Scratch."
+      },
+      {
+        id: "m11", num: "11", phase: "Phase III: Lucia's Release & Setting Up Shop",
+        title: "Coming Home", mapName: "Lucia's Release",
+        character: "Jason", badges: ["Relationship +", "Cutoff Passed", "Choice"],
+        synopsis: "Pick Lucia up from Hamlet Correctional and celebrate her freedom at the Rusty Anchor before a bar brawl.",
+        objectives: [
+          "PRE-CHECK: Make sure Lucia's clothes from Andy are in your PERSONAL car trunk before driving to Hamlet Correctional.",
+          "Check in at reception, pick up Lucia, and drive to the Rusty Anchor bar in north Key Lento.",
+          "Buy 2 beers at the bar and carry both outside to Lucia (DO NOT FORGET — skipping loses a relationship heart!).",
+          "Take a shot, optionally help Cal swipe on his dating app (flavor only), and REFUSE Donnie's bathroom cocaine line (accepting loses a heart!).",
+          "Meet Kat & Mattia, dance with Lucia (push left stick toward her — gains hearts!), play pool with Mattia.",
+          "Stand up for Lucia against the Aviators outside and win the fistfight (hold block when shoulders wind up).",
+          "Run from approaching police to the beach and walk home (extra heart if house repairs are complete)."
+        ],
+        rewards: "Lucia moves into Key Lento house, Unlocks Jason & Lucia Relationship Tab",
+        tips: "All 5 Lucia's Release tasks + house repairs expire the moment you pick Lucia up here."
+      },
+      {
+        id: "m12", num: "12", phase: "Phase III: Lucia's Release & Setting Up Shop",
+        title: "Clean Up After Donnie", mapName: "Find Donnie's Package / Donnie's Drop",
+        character: "Jason", badges: ["Fence Unlock", "Choice"],
+        synopsis: "Recover a cut-open cocaine drop from Kingfishers downriver of Hamlet and unlock Donnie's drop box fence.",
+        objectives: [
+          "Drive to the pink search area in the swamps SW of Hamlet and talk to the fisherman on the dock.",
+          "Inspect the cut package under the shelter, take the tied boat downriver to the marked shack.",
+          "Pick Reason or Threaten against the 3 Kingfishers (fight starts either way; use non-lethal shots/takedowns for Professional profile).",
+          "Loot the brick of cocaine, loose cash, and pistol inside the shack.",
+          "Follow waterways south by boat to Donnie's Key Lento trailer and stash the bag in his old toolbox."
+        ],
+        rewards: "$600 (delivered to Jason's mailbox), Loose cash & pistol, Unlocks Donnie's Fence (pays better than Brian for narcotics until Swamped)",
+        tips: "Sell all early narcotics to Donnie's trailer BEFORE starting Mission 18 (Swamped)."
+      },
+      {
+        id: "m13", num: "13", phase: "Phase III: Lucia's Release & Setting Up Shop",
+        title: "Buck Me", mapName: "Set Up Bank Account",
+        character: "Jason", badges: ["App Unlock", "Relationship +", "Choice"],
+        synopsis: "Open a joint BuckMe fintech account at Key Lento's Fleeca branch and start filling Family Savings.",
+        objectives: [
+          "Meet Lucia at Fleeca in Key Lento, speak to the teller and corner-table manager (mentioning saved cash changes nothing).",
+          "Back home with a $100 welcome bonus, open the purple 'B' BuckMe app on your phone and use Buck Yourself to transfer $100 into Family Savings.",
+          "Sit on the couch with Lucia and let her rest her feet on you for a Relationship heart boost."
+        ],
+        rewards: "Unlocks BuckMe App, Story tasks 'Deposit Cash Into BuckMe' (ATMs) & 'Save for the Future' ($5,000 Ch 1 goal), plus Cal's 'Find the Lost Drugs' text",
+        tips: "IMPORTANT: Family Savings CANNOT be withdrawn, but it is the ONLY money that survives Chapter 1! Keep checking low and fill Family Savings to $5,000 before Tourist Trap."
+      },
+      {
+        id: "m14", num: "14", phase: "Phase III: Lucia's Release & Setting Up Shop",
+        title: "Down to Earth", mapName: "Meet Brian",
+        character: "Jason & Lucia", badges: ["Missable Unlock", "Combat"],
+        synopsis: "Take Lucia on a Bobcat Bay seaplane drug run, outrun her parole officer, and unlock Meditation.",
+        objectives: [
+          "Meet Brian at his Key Lento marina and use the pressure washer to clean the boat's green grime until Lucia arrives.",
+          "Fly Brian's seaplane to Bobcat Bay (NW Mariana County), land beside the smugglers' boat, and hook the dropped package.",
+          "Win the firefight when smugglers demand payment (aim for limbs to build Professional profile).",
+          "Make 3 drops: water-land at the first two markers, then do a low-altitude air drop over the 3rd due to the Coast Guard.",
+          "Land near home, sprint back while Lucia stalls her parole officer, and hide the narcotics inside the washing machine in the under-house shed.",
+          "Support Lucia out front, then follow her to the back deck to complete MISSABLE Meditation #1."
+        ],
+        rewards: "$500 wired to BuckMe, Unlocks Meditation (1st spot on deck is Ch 1 missable!), Day Release, Clear Skies & Find the Lost Drugs",
+        tips: "Do Meditation #1 immediately when Lucia invites you on the deck — missing it before Tourist Trap locks it out for good."
+      },
+      {
+        id: "m15", num: "15", phase: "Phase IV: High Rollers, Bikers & The Kingfishers",
+        title: "Day Release", mapName: "Meet Mattia & Kat",
+        character: "Jason & Lucia", badges: ["Relationship +", "Choice"],
+        synopsis: "Slip Lucia's ankle monitor for a yacht party off Vice City, jet ski racing, Club Nine1Nine, and Mattia's big offer.",
+        objectives: [
+          "Order a drink at the Rusty Anchor; Burim removes Lucia's ankle tag (shaking Mattia's hand makes no difference).",
+          "Drive the speedboat to Mattia's yacht off Vice City.",
+          "RELATIONSHIP +: Choose to ride the jet ski TOGETHER with Jason (winning or losing the race doesn't matter).",
+          "As Lucia, activate Combat Focus slow-motion to shoot 3 airborne champagne bottles (bonus dialogue if all 3 hit), then pick a dress from Kat's wardrobe.",
+          "Walk 2 decks down to Mattia's central room, then drive the supercar through Vice City at night to Huxley Motel (car reset repairs crashes).",
+          "RELATIONSHIP +: Hold hands entering Nine1Nine, push left stick toward Jason to dance, and hold hands again before jumping from the hotel balcony into the pool."
+        ],
+        rewards: "Up to 4 Relationship boosts, Unlocks optional 'Clock Out' call the next day",
+        tips: "Stay in free roam after Day Release to catch Lucia's 'Clock Out' phone call."
+      },
+      {
+        id: "m16", num: "16", phase: "Phase IV: High Rollers, Bikers & The Kingfishers",
+        title: "Clear Skies", mapName: "Join Donnie on a Job",
+        character: "Jason", badges: ["Heavy Combat"],
+        synopsis: "Shadow Pilot Pete's smuggling flight off radar and fight the Final Chapter biker gang to rescue Donnie.",
+        objectives: [
+          "Stock up on ammo & healing items first! Meet Brian at the Southwind tiki bar in the afternoon.",
+          "Taxi the seaplane off the road onto the water for a safe takeoff, intercept Pilot Pete SE over the ocean, and fly directly above him so radar merges both blips.",
+          "Once Pete lands, fly to the NW swamp airstrip and land.",
+          "Follow Donnie on foot; when Final Chapter bikers ambush, use cover (great chance to WAiNK-scan parked motorcycles).",
+          "Fight into the hangar up the runway, untie Donnie, and protect him as he runs for the plane (Donnie dying = checkpoint reset).",
+          "Hold off arriving biker waves, grab a bike, ignore pursuers, and race to the eastern Watson Bay rendezvous plane."
+        ],
+        rewards: "Flows directly into Building a Life",
+        tips: "Clear bikers first, then WAiNK-scan parked gang motorcycles during safe lulls."
+      },
+      {
+        id: "m17", num: "17", phase: "Phase IV: High Rollers, Bikers & The Kingfishers",
+        title: "Building a Life", mapName: "Auto-Starts After Clear Skies",
+        character: "Jason & Lucia", badges: ["Relationship +"],
+        synopsis: "Quiet domestic scene assembling a flat-pack glass coffee table with Lucia.",
+        objectives: [
+          "Talk to Lucia, kneel on the left side of the coffee table, and screw the frame together.",
+          "When you realize pieces were mounted backwards, unscrew them and reassemble properly.",
+          "Lift the glass tabletop from the cardboard box behind Lucia and set it onto the frame."
+        ],
+        rewards: "Relationship +, Unlocks Swamped (if Day Release is also finished)",
+        tips: "CUTOFF #2 WARNING: Before starting Swamped next, sell all carried narcotics (including Find the Lost Drugs!) to Donnie's trailer."
+      },
+      {
+        id: "m18", num: "18", phase: "Phase IV: High Rollers, Bikers & The Kingfishers",
+        title: "Swamped", mapName: "Meet Brian",
+        character: "Jason", badges: ["Cutoff", "Choice", "Relationship +"],
+        synopsis: "Brian and Jason confront the Kingfishers at Big Pine, triggering a float-chopper and airboat rescue for Lori.",
+        objectives: [
+          "Meet Brian and Lori in the marina back room, then drive Brian's truck to the Kingfishers slaughterhouse camp at Big Pine (off Bogwood Rd, NW Mariana County).",
+          "Follow Brian in and inspect the pig pen when prompted — <span class='spoiler-mask' title='Tap to reveal spoiler'>you discover Donnie's mutilated remains fed to the pigs, proving Donnie is dead</span>.",
+          "Fight out of the ambush sticking tight to Brian (green minimap dot).",
+          "Climb into the open-frame float helicopter on the left, fly low over the dock to pick off Kingfishers and destroy their kidnapper truck.",
+          "Switch to airboat chase: pull RIGHT alongside Lori's airboat quickly and hold the jump-across prompt before enemies wreck your engine.",
+          "Mash the grapple prompt to defeat the final captor. Back home, <span class='spoiler-mask' title='Tap to reveal spoiler'>TELL Lucia that Brian is retiring</span> for a Relationship boost."
+        ],
+        rewards: "Relationship + (if telling Lucia), Permanently closes Donnie's Fence, Unlocks Don Gone & optional Donnie's Lost Drugs",
+        tips: "Fly low over the dock in the chopper so you don't accidentally hit Lori or lose sight of targets."
+      },
+      {
+        id: "m19", num: "19", phase: "Phase IV: High Rollers, Bikers & The Kingfishers",
+        title: "Don Gone", mapName: "Head to Donnie's Trailer",
+        character: "Jason", badges: ["Missable Weapon", "Cutoff"],
+        synopsis: "Scrub Donnie's Key Lento trailer clean of evidence, fend off Aviators, and rescue his missable revolver before torching his car.",
+        objectives: [
+          "At Donnie's trailer (Key Lento), optionally lower the flag outside to pay respects.",
+          "Grab the bag off the bed and activate Focus to locate all 6 personal items: (1) Photo above bed by TV, (2) Flight schedule/notepad on bedside table under neon sign, (3) Clothes on shelf/cabinet, (4) Donnie's ID on bookshelf right of door, (5) Play phone message, (6) Map on fridge. (Optional: Donnie's aviators in bathroom + stash).",
+          "Step outside and deal with the 3 Aviators from Coming Home (pick up a baseball bat off one to end it quickly).",
+          "CRITICAL MISSABLE STEP: Walk to the trunk of Donnie's red '85 Blista, open it, and pick up DONNIE'S H&L .38 unique revolver BEFORE stowing/destroying the car! Confirm 'Donnie's H&L .38' + 'Revolver Ammo' popups on the right.",
+          "Stow the bag, grab the red fuel can from the trunk, drive out of Key Lento, and either pour gas/ignite the car or sink it in the ocean."
+        ],
+        rewards: "Donnie's H&L .38 (Unique Revolver — #1 handling handgun, saves $1,075)",
+        tips: "Make a manual save before Don Gone. Also complete 'Donnie's Lost Drugs' ($1,200 off Corsair Key) before Tourist Trap."
+      },
+      {
+        id: "m20", num: "20", phase: "Phase IV: High Rollers, Bikers & The Kingfishers",
+        title: "Recalibration", mapName: "Talk to Lucia",
+        character: "Jason", badges: ["Final Free Roam"],
+        synopsis: "Take a grieving Cal fishing and grill the catch — your last relaxing breath before the Point of No Return.",
+        objectives: [
+          "Buy any six-pack of beer from the marked liquor store (pays automatically upon pickup).",
+          "Meet Cal on his dock lounger and pilot the boat to the marked fishing spot.",
+          "Cast into white water ripples, hook a fish, push Left Stick OPPOSITE its swim direction to tire it out, and rotate Right Stick to reel.",
+          "Return to Cal's dock and grill the 3 fish fillets evenly on both sides until Cal removes them.",
+          "Check on Lucia out front and drive her home."
+        ],
+        rewards: "Unlocks 'Take Up Mattia's Offer' (Tourist Trap)",
+        tips: "HARD POINT OF NO RETURN NEXT! Stay in free roam after Recalibration: save manually in Slot 5, move $5,000 into BuckMe Family Savings, finish Shirley, Lost Drugs, Meditation #1, and read all 5 House Magazines."
+      },
+      {
+        id: "m21", num: "21", phase: "Phase V: Point of No Return Finale (No Free Roam)",
+        title: "Tourist Trap", mapName: "Take Up Mattia's Offer",
+        character: "Jason → Lucia", badges: ["Point of No Return", "Combat"],
+        synopsis: "Disguised for a Grassrivers Visitor Center locker drop, Jason and Lucia walk into a lethal trap.",
+        objectives: [
+          "FINAL CHECK: Confirm manual save, $5,000 Family Savings, 5 House Magazines, Shirley's jobs & Lost Drugs are ALL done.",
+          "Meet Mattia on the waterfront deck, change into tourist disguises and wigs at his place, and ride to Grassrivers Visitor Center.",
+          "Walk into the Visitor Center holding hands, head up the ramp to the 2nd floor, and open Locker 17 at the end of the row.",
+          "Outside, <span class='spoiler-mask' title='Tap to reveal spoiler'>dirty cops and masked gunmen swarm you; during interrogation a shootout erupts and Jason is severely shot</span>.",
+          "Now playing as Lucia, suppress officers with cover fire and revive downed Jason whenever he drops to reach the parking lot (scripted cop deaths here do NOT hurt Criminal Profile).",
+          "Board the boat at the dock, speed under the bridge to open water until Wanted Level clears, and deliver Jason to Cal's dock."
+        ],
+        rewards: "Flows directly into Home Sweet Home (Key Lento house, pocket cash, checking & personal vehicles lost)",
+        tips: "No free roam between Missions 21, 22, and 23."
+      },
+      {
+        id: "m22", num: "22", phase: "Phase V: Point of No Return Finale (No Free Roam)",
+        title: "Home Sweet Home", mapName: "Auto-Starts After Tourist Trap",
+        character: "Lucia", badges: ["Point of No Return"],
+        synopsis: "Lucia races back to a burning Key Lento house for Jason's stash before smuggling herself past police checkpoints to Vice City Hospital.",
+        objectives: [
+          "Call Lucia's friend Andy for a ride to the hospital.",
+          "Run into Jason's <span class='spoiler-mask' title='Tap to reveal spoiler'>burning Key Lento house, defeat two looters inside, and escape out the front door</span>.",
+          "Stay crouched in the dark heading toward the main road as police and news choppers arrive (Cal texts Jason is under 'John Doe' at Vice City Hospital and that he emptied your BuckMe Checking to cover medical guarantee).",
+          "Climb into Andy's car and use the Peek prompt while hiding as Andy bluffs police at the roadblock."
+        ],
+        rewards: "Flows directly into Discharge Time",
+        tips: "SECRET STASH TIP: Once free roam opens later, revisit the burned Key Lento bedroom and lift the loose floorboards for Jason's old photos and a $5,000 Rainy Day Fund."
+      },
+      {
+        id: "m23", num: "23", phase: "Phase V: Point of No Return Finale (No Free Roam)",
+        title: "Discharge Time", mapName: "Auto-Starts After Home Sweet Home",
+        character: "Lucia", badges: ["Trophy", "Chapter Finale"],
+        synopsis: "Extract an injured Jason from Vice City Hospital in a hijacked ambulance and go underground at the Starlet Motel.",
+        objectives: [
+          "Enter Vice City Hospital (Rockridge), head to the 2nd floor, quietly ask a nurse for 'John Doe', and enter Room 203.",
+          "Guide/carry weakened Jason down the corridors while clearing armed hunters from cover (Lucia can die — never rush blind hallways).",
+          "At the ambulance ambush outside, crawl to the gun, fight back, and board the rear of the escaping ambulance.",
+          "Use Combat Focus while shooting from the back to target vehicle weak spots (disabling police cars without killing cops keeps Criminal Profile clean).",
+          "Hide the ambulance in an old barn and check into the Starlet Motel in Port Gellhorn.",
+          "In Chapter 2's opening scene ('What's in the Bag?'), inspect the antique statue note ('From my collection. She reminded me of someone.') and the encrypted hard drive."
+        ],
+        rewards: "Trophy: Paradise Lost (Bronze / 20G), Unlocks Chapter 2: Paradise Lost (Take Care of Jason, Ambulance Chaser, Just Moved In, See Linda the Manager)",
+        tips: "Chapter 1 complete! Enter Chapter 2 with $5,000 safe in Family Savings and Lucia's necklace ready."
+      }
+    ];
+
+    const CUTOFFS = [
+      {
+        id: "gate0",
+        triggerMissionId: "m02",
+        gate: "Gate 0: During Mission 02 — Gone Fishing",
+        severity: "low",
+        deadline: "Before flying off in the seaplane",
+        items: [
+          { id: "c_g0_cash", label: "Loot locked cash inside the Sunrise RV Park camp trailer before taking off in the seaplane" }
+        ]
+      },
+      {
+        id: "gate1",
+        triggerMissionId: "m11",
+        gate: "Gate 1: Before Mission 11 — Coming Home (Lucia's Release)",
+        severity: "high",
+        deadline: "Before driving to Hamlet Correctional when Lucia calls",
+        items: [
+          { id: "c_g1_fix_steps", label: "House Repair 1/5: Fix Front Steps (pull rotten board, grab lumber on blue tarp, hammer)" },
+          { id: "c_g1_fix_roof", label: "House Repair 2/5: Fix Leaky Roof (climb side ladder, nail shingles with nail gun)" },
+          { id: "c_g1_fix_rail", label: "House Repair 3/5: Fix Deck Railing (line up loose rails and nail gun)" },
+          { id: "c_g1_fix_wall", label: "House Repair 4/5: Fix Interior Wall (lift panel to bare frame and drill screws)" },
+          { id: "c_g1_fix_paint", label: "House Repair 5/5: Paint Bedroom Wall (unlocks after Feng Shui — Tropical Green, Stormy Blue, or Pastel Peach)" },
+          { id: "c_g1_scratch", label: "Complete Just a Scratch (Fix Your Car at Joey's Coastal Auto Care for $100 + free respray)" },
+          { id: "c_g1_chop", label: "Lucia's Release 1/5: Get the Chop (any haircut/color/beard trim at Barnacle Beauties, Key Lento)" },
+          { id: "c_g1_necklace", label: "Lucia's Release 2/5: Buy Lucia a Necklace ($475 at The Siren's Chest next to barber — MAKES A CH 2 MISSION EASIER!)" },
+          { id: "c_g1_flowers", label: "Lucia's Release 3/5: Buy Flowers (flower stand in Key Lento: $5, $10, or $25 Roses)" },
+          { id: "c_g1_groceries", label: "Lucia's Release 4/5: Pick Up Groceries (grab 3 pink-marked items, stow in trunk, carry inside Jason's house)" },
+          { id: "c_g1_clothes", label: "Lucia's Release 5/5: Get Lucia's Clothes (free from Andy at Manatee's Rest bar — keep in YOUR car trunk!)" }
+        ]
+      },
+      {
+        id: "gate2",
+        triggerMissionId: "m18",
+        gate: "Gate 2: Before Mission 18 — Swamped",
+        severity: "high",
+        deadline: "Before walking into Brian's marina back room for Swamped",
+        items: [
+          { id: "c_g2_sell_donnie", label: "Sell ALL carried narcotics (Find the Lost Drugs + Hideout cocaine) to Donnie's Trailer (better rate than Brian; closes permanently after Swamped)" }
+        ]
+      },
+      {
+        id: "gate3",
+        triggerMissionId: "m19",
+        gate: "Gate 3: During Mission 19 — Don Gone",
+        severity: "critical",
+        deadline: "Before burning or sinking Donnie's red '85 Blista",
+        items: [
+          { id: "c_g3_revolver", label: "Open red '85 Blista trunk and loot Donnie's H&L .38 unique revolver (confirm popup alert before torching car)" }
+        ]
+      },
+      {
+        id: "gate4",
+        triggerMissionId: "m21",
+        gate: "Gate 4: HARD POINT OF NO RETURN — Before Mission 21 (Tourist Trap)",
+        severity: "critical",
+        deadline: "In free roam AFTER Recalibration, BEFORE touching 'Take Up Mattia's Offer'",
+        items: [
+          { id: "c_g4_save", label: "Create a permanent manual save in a spare slot (Slot 5) and NEVER overwrite it" },
+          { id: "c_g4_buckme", label: "Transfer cash into BuckMe Family Savings up to the $5,000 Chapter 1 goal (Checking, wallet & stash are wiped!)" },
+          { id: "c_g4_spend", label: "Spend any remaining loose cash on guns, ammo, wardrobe, or upgrades you want to keep" },
+          { id: "c_g4_mag1", label: "House Magazine 1/5 (Missable): Ashes of Glory (table next to bed)" },
+          { id: "c_g4_mag2", label: "House Magazine 2/5 (Missable): Lethal By Design (living room table)" },
+          { id: "c_g4_mag3", label: "House Magazine 3/5 (Missable): Orca: A Whole Different Animal (table by east living room window)" },
+          { id: "c_g4_mag4", label: "House Magazine 4/5 (Missable): Off the Hook (tool shed directly under Jason's house)" },
+          { id: "c_g4_mag5", label: "House Magazine 5/5 (Missable): Body Copy (back deck beside the weight bench)" },
+          { id: "c_g4_med1", label: "Complete Meditation #1 on Jason's back deck with Lucia (unlocks after Down to Earth — only missable meditation)" },
+          { id: "c_g4_shirley", label: "Finish both of Shirley's Key Lento jobs: Get Shirley's Rum & Steal the Scooter (unlocks Shirley's Penumbra)" },
+          { id: "c_g4_lost_drugs", label: "Complete Find the Lost Drugs (all 4 swamp search zones / 9 packages) and fence them" },
+          { id: "c_g4_donnie_boat", label: "Complete Donnie's Lost Drugs ($1,200 sunken boat off Corsair Key -> sell at Brian's Lockup 7700)" },
+          { id: "c_g4_clockout", label: "Answer Lucia's call after Day Release and finish Optional: Clock Out before 4:00 PM" },
+          { id: "c_g4_rel", label: "Max Chapter 1 Relationship with Lucia to Crazy in Love (3/4)" }
+        ]
+      }
+    ];
+
+    const SIDE_QUESTS = [
+      {
+        id: "sq_shirley",
+        title: "Shirley — Key Lento Neighbor",
+        tag: "MISSABLE (Ch 1 Exclusive)",
+        trophyNote: "Not required for 100% or trophies, but awards a Focus boost + free Penumbra coupe.",
+        parts: [
+          {
+            id: "sq_sh_1",
+            name: "1. Get Shirley's Rum",
+            steps: "Walk/ride past Shirley's pink house near Jason's in Key Lento; accept her request (Exploration tab). Drive to Three Sheets Liquor (red striped awning + pirate flag), ask the clerk for her hidden Salty Squid rum, and return it to Shirley under her yard umbrella.",
+            reward: "Immediate Focus bar boost"
+          },
+          {
+            id: "sq_sh_2",
+            name: "2. Steal the Scooter",
+            steps: "Wait ~1 in-game day (she argues with Peggy), then return the next day when she waves you over. Swim the canal behind her house (builds Cardio) or take the road to Peggy's driveway, hop on Peggy's pink mobility scooter, ride back, and park inside Shirley's screened porch.",
+            reward: "Borrow Shirley's white Penumbra sports coupe anytime outside her house"
+          }
+        ]
+      },
+      {
+        id: "sq_cal",
+        title: "Cal Hampton — Catch a Bigger Fish",
+        tag: "Trophy & Focus Boost",
+        trophyNote: "Unlocks trophy: Baited My Tackle (Bronze) + permanent Focus boost.",
+        parts: [
+          {
+            id: "sq_cal_1",
+            name: "Gambit Bay Fishing Challenge",
+            steps: "After Feng Shui, Cal texts a fish photo challenging you. Grab a rod (free on Jason's dock) and boat to the Activities marker in Gambit Bay. Drop anchor, equip the standard Small Saltwater Lure, cast into white water ripples, and land a Stoplight Parrotfish over 2 lbs. Text the photo back to Cal. (Accessibility tip: Settings -> Gameplay -> Accessibility lets you switch reeling from stick rotation to button tap/hold.)",
+            reward: "Focus boost + Baited My Tackle Trophy"
+          }
+        ]
+      },
+      {
+        id: "sq_drugs",
+        title: "Optional Story Hunts — Lost Drugs & Clock Out",
+        tag: "MISSABLE (Ends at Tourist Trap)",
+        trophyNote: "Counts toward 100 Optional Tasks & huge early cash for the $5,000 BuckMe goal.",
+        parts: [
+          {
+            id: "sq_dr_rec",
+            name: "Find the Lost Drugs — 1. Recreation Area (Grassrivers South — 2 packages)",
+            steps: "Unlocks via Cal's text after Buck Me (bring a boat & listen for beeps/flashing yellow lights). Package #1: stuck up in a beach tree by 3 armed men — clear them and shoot the package down. Package #2: sitting in shallow water at the very end of the southern dock.",
+            reward: "2 Cocaine Packages (sell to Donnie before Swamped!)"
+          },
+          {
+            id: "sq_dr_burn",
+            name: "Find the Lost Drugs — 2. Burned Houses (Wetlands — 3 packages)",
+            steps: "Package #1: southern shore in front of the second burned house approaching from the east. Package #2: inside the lone burned house on the northern shore. Package #3: SW corner of the search circle inside a blue kids' paddling pool beside a water slide.",
+            reward: "3 Cocaine Packages"
+          },
+          {
+            id: "sq_dr_pel",
+            name: "Find the Lost Drugs — 3. Pelican Valley (Waterways — 2 packages)",
+            steps: "Look for alligators basking on the bank. Scare or eliminate them from range — both packages sit together right where the gators were resting.",
+            reward: "2 Cocaine Packages"
+          },
+          {
+            id: "sq_dr_thorp",
+            name: "Find the Lost Drugs — 4. Thorpe Adventures (North Zone — Half Brick)",
+            steps: "Find a ripped-open empty package outside a shed; eliminate the 2 armed men inside and pick up the Half Brick of Cocaine they looted.",
+            reward: "Half Brick of Cocaine (completes 4/4 zones)"
+          },
+          {
+            id: "sq_dr_boat",
+            name: "Donnie's Lost Drugs (Sunken Boat off Corsair Key)",
+            steps: "Unlocks right after Swamped. Take a boat north of Key Lento to the pink circle off Corsair Key, park over the SE floating debris patch, dive to the sunken boat on the seabed, open the rear deck compartment, and deliver to Brian's Lockup (code 7700).",
+            reward: "$1,200 cash (bank straight into Family Savings)"
+          },
+          {
+            id: "sq_clock",
+            name: "Optional: Clock Out (Pick Up Lucia by 4:00 PM)",
+            steps: "The day after Day Release, stay in free roam and ACCEPT Lucia's call (declining skips it permanently). Arrive at Key Lento Community Center BEFORE 4:00 PM in ANY car or bike (she refuses to walk on foot) and drive her home.",
+            reward: "Relationship + & Optional Task credit"
+          }
+        ]
+      },
+      {
+        id: "sq_kirk",
+        title: "Kirk — Skunk Ape / Mr. Mangrove",
+        tag: "Counts for Strangers & Freaks Trophy",
+        trophyNote: "Starts in Chapter 1 (night only); finale completes in Chapter 2 as Lucia.",
+        parts: [
+          {
+            id: "sq_kirk_0",
+            name: "How to Trigger Kirk",
+            steps: "Roam Mariana County marshes at night (Gullet Marsh, Wetman Bay, Cottonmouth Lake, or near Hamlet) to hear strange noises and inspect a tree effigy (character passes out), OR pick up/read Kirk's Skunk Ape flyer inside Skeeter's bar in Hamlet and call Kirk.",
+            reward: "Unlocks Search for the Skunk Ape"
+          },
+          {
+            id: "sq_kirk_1",
+            name: "1. Search for the Skunk Ape (Night Only)",
+            steps: "Meet scarred hunter Kirk at his truck near Pelican River at night. Equip flashlight, follow his drone to the nest, inspect feeding spot & east tree claw marks, chase Mr. Mangrove to an effigy, and survive a scripted wild boar charge.",
+            reward: "Cash payment from Kirk"
+          },
+          {
+            id: "sq_kirk_2",
+            name: "2. Search for Tree Effigies & 3. Help Kirk Find Mr. Mangrove (Ch 2)",
+            steps: "Find 3 carved tree effigies across Pelican Valley. In Ch 2 (night only as Lucia at Cottonmouth Lake), take Kirk's unique Mister Mangrove Laird 350 tranquilizer rifle, survive the spore hallucination (frog eating flies -> fly on chopper), and choose: Shoot Mr. Mangrove ($10,000), Shoot Kirk ($0), or Don't Shoot ($0).",
+            reward: "Unique Mister Mangrove Laird 350 + up to $10,000 + Trophy progress"
+          }
+        ]
+      },
+      {
+        id: "sq_merle",
+        title: "Dr. Merle — The Final Flush (#NOFLUSHERS)",
+        tag: "Hidden Stranger (Ch 1 Accessible!)",
+        trophyNote: "Counts toward Strangers & Freaks trophy AND grants a Permanent Max Stamina Upgrade!",
+        parts: [
+          {
+            id: "sq_merle_1",
+            name: "Scan Poster & Meet Dr. Merle (SOLO)",
+            steps: "Hold D-pad Up for WAiNK and scan any 'STOP! DON'T FLUSH' QR poster (easiest in Ch 1: men's restroom at Corsair Key north of Key Lento). Reply TRUTH to Automated Machine text to receive code 00-00-02. Dismiss your partner (must be solo!) and meet Dr. Merle in a booth at Frank's Waffles (Tequesta, Vice City).",
+            reward: "Starts The Final Flush"
+          },
+          {
+            id: "sq_merle_2",
+            name: "Gloriana Key Sewage Plant & Permanent Stamina",
+            steps: "Drive Merle's Declasse Burrito van south then east to Gloriana Key sewage plant (park under SW bridge). Stealth inside (Warn/Defuse/Lie to workers), enter SW high-voltage door, use flashlight, set upper panel buttons so all 3 lights are GREEN, pull lever, and press PUSH to flush Merle. CRITICAL: Ignore the loudspeaker warning and WALK INTO THE GLOWING CHAMBER yourself!",
+            reward: "Permanent Max Stamina Increase for the character who enters + Trophy progress"
+          }
+        ]
+      },
+      {
+        id: "sq_kenton",
+        title: "Kenton Rees — Search the Dive Sites (All 7 Shipwrecks)",
+        tag: "5/7 Required for 100% + Trophy",
+        trophyNote: "Unlocks after Island Dreams (purple chest icons). Pauses after Ch 1, then resumes late Ch 2 / Ch 3 with 'Check in with Kenton' & 'Maritime Dispute' -> Trophy: This Was No Boat Accident.",
+        parts: [
+          { id: "ken_1", name: "#1 Nuestra Senora De La Etica Laxa (5 Treasures)", steps: "Ancient Snuff Box • Battered Doubloon • Ceremonial Spoon • Golden Chalice • Golden Pendant", reward: "Shipwreck 1/7" },
+          { id: "ken_2", name: "#2 Nuestra Senora De La Noche (7 Treasures)", steps: "Antique Candlestick • Dragon Pipe • Ivory Saint • Pewter Gauntlet • Purple Gemstone • Serpentine Statue • Stained Dubloon (Return treasures to Kenton -> triggers Check in with Kenton & marks Sets #3-#5)", reward: "Shipwreck 2/7" },
+          { id: "ken_3", name: "#3 Urca De Cinco Torres (6 Treasures)", steps: "Ancient Ceremonial Mask • Ceremonial Plate • Golden Glove • Jade-Eye Cup • Rusty Doubloon • Sacred Necklace", reward: "Shipwreck 3/7" },
+          { id: "ken_4", name: "#4 Nuestra Senora Lujuriosa (6 Treasures)", steps: "Ceremonial Bowl • Ceremonial Knife • Golden Llama • Golden Statuette • Jade-Lobe Tankard • Shiny Doubloon", reward: "Shipwreck 4/7" },
+          { id: "ken_5", name: "#5 Urca De Santa Sierra (6 Treasures)", steps: "Brass Spyglass • Dividing Compass • Ornate Pocket Watch • Santa Sierra Bell • Silver Hip Flask • Worn Doubloon (Reaches 5/7 100% threshold!)", reward: "Shipwreck 5/7" },
+          { id: "ken_6", name: "#6 Bobcat Dive Site (6 Treasures — Unlocks after Maritime Dispute)", steps: "Captain's Whistle • Pirate's Buckle • Ivory Sundial • Astrolabe • Ceramic Pirate • Naval Hourglass (steal scuba boat from Watson Bay or Capri)", reward: "Shipwreck 6/7" },
+          { id: "ken_7", name: "#7 Belpoint Strait (5 Treasures — Unlocks after Maritime Dispute)", steps: "Avian Plate • Ancient Ingot • Golden Fish • Lover's Grail • Ancient Bracelet (bring all treasures back to Kenton)", reward: "Shipwreck 7/7 + Trophy: This Was No Boat Accident" }
+        ]
+      }
+    ];
+
+    const WEAPONS = [
+      { id: "w_donnie", name: "Donnie's H&L .38", type: "Unique Revolver", missable: true, location: "Trunk of Donnie's red '85 Blista during Mission 19 (Don Gone)", notes: "#1 handling handgun; black finish w/ engraved gray grips. Grab BEFORE burning car! Saves $1,075." },
+      { id: "w_nipper", name: "Assassin Nipper .38", type: "Unique Suppressed Pistol", missable: false, location: "Deck hatch of beached wooden boat on narrow Permit Keys island (west of Maroon Key)", notes: "Quietly tackle Fishing Shacks with this. Also grab the glowing red Meteorite just north on the shore!" },
+      { id: "w_gorse", name: "Smuggler Gorse 425", type: "Unique Shotgun", missable: false, location: "Ground next to tilted white boat where marsh trees meet water (northernmost Permit Keys island)", notes: "Check the side the hull leans toward; use flashlight at night." },
+      { id: "w_w22", name: "Kingfishers W-22", type: "Unique Small Game Rifle", missable: false, location: "Weapon case on kitchen counter inside Wetman Bay Fishing Shacks", notes: "Often spawns with optic & suppressor. Take a boat and watch for airboat gunman." },
+      { id: "w_laird_kf", name: "Kingfishers Laird 350", type: "Unique Sporting Sniper", missable: false, location: "Open gun case in back room w/ sink & hose at Manatee Motel (south of Hamlet)", notes: "Watch out for the loose Bengal tiger inside Manatee Motel!" },
+      { id: "w_akulus", name: "Kingfishers Akulus", type: "Unique Heavy Revolver", missable: false, location: "Weapon case on bed inside Kingfishers Trailer at Sunrise RV Park (Pelican Valley)", notes: "High-power revolver; grab bathroom mini-safe ($1,034) in same trailer." },
+      { id: "w_hunter", name: "Hunter's Laird 350", type: "Unique Sporting Sniper", missable: false, location: "Random Event after Gone Fishing (two hunters — one shot in a deer costume)", notes: "Drive injured hunter Todd to Adams-Olson Medical Center in his camo Bravado Bison -> free sniper + Focus buff + free truck!" },
+      { id: "w_sm69", name: "Standard SM-69 Sniper", type: "Standard Scoped Rifle", missable: false, location: "Top of Key Lento tower", notes: "Free early sniper option; check the same tower for a Delights Dancers collectible card." }
+    ];
+
+    const HIDEOUTS = [
+      {
+        id: "h_sunrise",
+        name: "Sunrise RV Park (Pelican Valley — Bushwack Rd)",
+        payout: "$10,700 - $17,900",
+        security: "High (Armed Kingfishers + Dogs)",
+        keyValuables: [
+          "Dock Warehouse Safe (Code 6769) by Live Bait & Tackle sign (~$5,031) + cocaine on counters",
+          "Kingfishers Akulus revolver on Trailer bedroom bed (+ ~$1,034 bathroom counter mini-safe)",
+          "Kingfishers Shack Safe under green lamp (~$3,489) + notepad revealing 6769"
+        ]
+      },
+      {
+        id: "h_manatee",
+        name: "Manatee Motel (Edge of Grassrivers, South of Hamlet)",
+        payout: "$1,800 - $4,400",
+        security: "High (+ LOOSE BENGAL TIGER in back room!)",
+        keyValuables: [
+          "Kingfishers Laird 350 sniper rifle in back room gun case",
+          "Small cabinet safe in shelf storage room (~$1,475) + cocaine bundles"
+        ]
+      },
+      {
+        id: "h_shacks",
+        name: "Fishing Shacks (Wetman Bay Middle Island — Bring Boat!)",
+        payout: "$2,400 - $7,200",
+        security: "High (Dock guards + off-shore airboat gunman)",
+        keyValuables: [
+          "Kingfishers W-22 rifle in main shack kitchen gun case",
+          "Multiple cocaine bundles ($1,200 each) on kitchen table"
+        ]
+      }
+    ];
+
+    const CODES = [
+      { code: "0420", target: "Moonstone Boutique Back-Room Acid Lab", source: "Mission 05 (Lab Fees) — beat clerk, auto-saved to Notes" },
+      { code: "7700", target: "Brian's Lockup (Blue door next to Isla Tropical)", source: "Mission 05 (Lab Fees) — Brian phones code, auto-saved to Notes" },
+      { code: "6769", target: "Sunrise RV Park Dock Warehouse Safe", source: "Notepad addressed to Rhett inside Kingfishers Shack (alligator mascot)" },
+      { code: "00-00-02", target: "Dr. Merle #NOFLUSHERS Verification Code", source: "Scan 'STOP! DON'T FLUSH' poster (Corsair Key restroom) & reply TRUTH" }
+    ];
+
+    const COLLECTIBLES_CH1 = [
+      { id: "col_m1", cat: "House Magazine (MISSABLE)", title: "Ashes of Glory", where: "On the table next to Jason's bed (Key Lento)" },
+      { id: "col_m2", cat: "House Magazine (MISSABLE)", title: "Lethal By Design", where: "On Jason's living room table" },
+      { id: "col_m3", cat: "House Magazine (MISSABLE)", title: "Orca: A Whole Different Animal", where: "Table by east window in living room" },
+      { id: "col_m4", cat: "House Magazine (MISSABLE)", title: "Off the Hook", where: "Tool shed directly underneath Jason's house" },
+      { id: "col_m5", cat: "House Magazine (MISSABLE)", title: "Body Copy", where: "Back deck beside the weight bench" },
+      { id: "col_m6", cat: "Keys Magazine", title: "RX Men", where: "24/7 convenience store magazine rack in Key Lento (not missable)" },
+      { id: "col_bs1", cat: "Book Swap (1/7)", title: "Killer Prom", where: "Key Lento, Mariana County little free library" },
+      { id: "col_bs2", cat: "Book Swap (2/7)", title: "The Wizard's Ruin: Loud Clap of the Night", where: "Watson Bay, Mariana County" },
+      { id: "col_bs3", cat: "Book Swap (3/7)", title: "Badlands Revenge: Ride Like Hell", where: "Capri, Mariana County" },
+      { id: "col_med1", cat: "Meditation (1/18 — MISSABLE)", title: "Jason's House", where: "Jason's deck in Key Lento after Down to Earth (1 session)" },
+      { id: "col_med2", cat: "Meditation (2-3/18)", title: "Smooth Sand", where: "Small sandbar off west coast of Capri, Mariana County" },
+      { id: "col_met", cat: "Meteorite", title: "Permit Keys Meteorite", where: "Glowing red rock on shore just north of wrecked wooden boat (sell to Kenton)" }
+    ];
+
+    const FISHING_KEYS = [
+      { area: "Key Lento", species: "Atlantic Tarpon, Greater Amberjack, Spotted Moray Eel" },
+      { area: "Corsair Key", species: "Red Lionfish" },
+      { area: "Maroon Key", species: "Striped Bass" },
+      { area: "Hamlet", species: "Great Barracuda" },
+      { area: "Watson Bay", species: "Littlehead Porgy" },
+      { area: "Grassrivers", species: "Candy Fish" },
+      { area: "Shoeless Keys", species: "Atlantic Herring, Lake Chubsucker" },
+      { area: "Abismo Key", species: "American Eel, Bluegill" },
+      { area: "Bobcat Key", species: "Red Northern Snapper, Spanish Mackerel" },
+      { area: "Riquezas Keys", species: "Blue Striped Grunt, Permit" }
+    ];
+
+    const RELATIONSHIP_LEVELS = [
+      { tier: "1/4", name: "Running on Empty", effect: "Relationship strained; expect cold, curt dialogue." },
+      { tier: "2/4", name: "Not So Hot", effect: "Negative reactions begin showing up." },
+      { tier: "3/4", name: "Crazy in Love (Ch 1 Target)", effect: "Strong foundation — completing all Ch 1 prep lands here." },
+      { tier: "4/4", name: "Hot Together (Ch 2 Goal)", effect: "Top tier; unlocks extra romance moments outside cutscenes." }
+    ];
+
+    const RELATIONSHIP_ACTIONS = [
+      { id: "rel_1", type: "gain", when: "Before Coming Home", action: "Complete all 5 House Repairs (Steps, Roof, Railing, Wall, Paint)" },
+      { id: "rel_2", type: "gain", when: "After Lab Fees", action: "Repair & respray Jason's '70 Ganado in Just a Scratch" },
+      { id: "rel_3", type: "gain", when: "Before Coming Home", action: "Complete all 5 Lucia's Release tasks (Haircut, Necklace, Flowers, Groceries, Clothes)" },
+      { id: "rel_4", type: "gain", when: "Coming Home", action: "Lucia notices the repaired Key Lento house upon arrival (+1 extra heart)" },
+      { id: "rel_5", type: "gain", when: "Coming Home", action: "Dance with Lucia at the Rusty Anchor (can earn hearts multiple times)" },
+      { id: "rel_6", type: "gain", when: "Coming Home", action: "Stand up for Lucia when the Aviators confront her at the pool table" },
+      { id: "rel_7", type: "gain", when: "Coming Home", action: "Spend the night together back home" },
+      { id: "rel_8", type: "gain", when: "Buck Me", action: "Sit on the couch with Lucia after Fleeca and let her rest her feet on you" },
+      { id: "rel_9", type: "gain", when: "Day Release", action: "Let Lucia ride the jet ski WITH Jason in the race against Mattia" },
+      { id: "rel_10", type: "gain", when: "Day Release", action: "Dance at Nine1Nine + HOLD HANDS entering club & before hotel pool jump (2x)" },
+      { id: "rel_11", type: "gain", when: "Building a Life", action: "Assemble the flat-pack glass coffee table together" },
+      { id: "rel_12", type: "gain", when: "Swamped", action: "Back home, tell Lucia that Brian is retiring" },
+      { id: "rel_l1", type: "loss", when: "Coming Home", action: "Leave Jason's house unrepaired — Lucia calls it out (-Heart)" },
+      { id: "rel_l2", type: "loss", when: "Coming Home", action: "Forget to bring Lucia a beer at the Rusty Anchor (-Heart)" },
+      { id: "rel_l3", type: "loss", when: "Coming Home", action: "Accept Donnie's offer of a cocaine line in the bathroom (-Heart)" }
+    ];
+
+    const CRIMINAL_PROFILES = [
+      { level: "Professional", focus: "Non-lethal takedowns & kind acts", cops: "Normal", surrender: "Yes", reversible: "Baseline Best Path" },
+      { level: "Hardened", focus: "Non-lethal takedowns & kind acts", cops: "Normal", surrender: "Yes", reversible: "Yes, easily" },
+      { level: "Violent", focus: "Headshots", cops: "Normal", surrender: "Yes", reversible: "Yes" },
+      { level: "Psycho", focus: "Headshots", cops: "May shoot on sight", surrender: "NO", reversible: "Yes, slowly (scratched icon = final warning!)" },
+      { level: "Irredeemable", focus: "Varies", cops: "Open fire faster", surrender: "NO", reversible: "NO — PERMANENT & strains relationship" }
+    ];
+
+    const CHOICES = [
+      { mission: "Pipework", prompt: "Interrupt, Provoke, or Defuse Mandy", impact: "Dialogue only. Rent arrives either way; you cannot sleep with Mandy." },
+      { mission: "Hey Arnold!", prompt: "Kill or Spare Arnold on the dock", impact: "CRITICAL: Sparing keeps Professional profile (best ending path); killing pushes Hardened." },
+      { mission: "Island Dreams", prompt: "Rescue Dobbs from shark or fail", impact: "Ending boat dialogue only; $400 payout is unchanged." },
+      { mission: "Coming Home", prompt: "Cal's dating app / Donnie's bathroom line", impact: "Cal is flavor only. REFUSE Donnie's line — accepting costs a Relationship heart." },
+      { mission: "Clean Up After Donnie", prompt: "Reason or Threaten Kingfishers", impact: "Fistfight/gunfight starts either way; non-lethal force keeps Professional." },
+      { mission: "Buck Me", prompt: "Say nothing or mention saved cash", impact: "Bank denies normal account either way." },
+      { mission: "Day Release", prompt: "Jet ski together / Hold hands 2x", impact: "Riding together + holding hands at Nine1Nine & hotel raise Relationship." },
+      { mission: "Swamped", prompt: "Tell Lucia Brian is retiring or stay silent", impact: "Telling Lucia grants a Relationship heart boost." }
+    ];
+
+    const BUCKME_TIERS = [
+      { tier: "Buckin' Broke (Ch 1)", savings: "$5,000", checkingCap: "$15,000", perk: "None — SURVIVES Ch 1 Point of No Return!" },
+      { tier: "Bucked Dry", savings: "$10,000", checkingCap: "$100,000", perk: "20% off all RydeMe trips" },
+      { tier: "BuckMe Gold", savings: "$100,000", checkingCap: "$500,000", perk: "20% off all garage purchases" },
+      { tier: "BuckMe Premium", savings: "Auto at Ch 4", checkingCap: "$2,000,000", perk: "10% off all liveries" },
+      { tier: "Rich as Buck", savings: "$1,000,000", checkingCap: "$2,000,000", perk: "Leads to $2M post-credits $200,000 Top Tier Bucker bonus" }
+    ];
+
+    const FENCES = [
+      { name: "Donnie", area: "South Key Lento (Trailer Toolbox)", window: "Clean Up After Donnie -> BEFORE Swamped", narc: "Low (Best in Ch 1)", jew: "Very Low", bills: "Very Low", pay: "Drop box" },
+      { name: "Brian", area: "South Key Lento (Lockup 7700)", window: "Lab Fees -> End of Ch 1 only", narc: "Very Low", jew: "Very Low", bills: "Very Low", pay: "Drop box" },
+      { name: "Dunk (Ch 2+)", area: "Port Gellhorn", window: "Slam Dunk (Ch 2) onward", narc: "Low", jew: "Low", bills: "Very Low", pay: "Drop box" },
+      { name: "Tyrone / Yasmani (Ch 3+)", area: "La Perle / Little Cuba (Vice City)", window: "Ch 3+ (Best long-term rates)", narc: "High (Tyrone)", jew: "High (Yasmani)", bills: "High (Yasmani)", pay: "Cash in hand" }
+    ];
+
+    const TROPHIES_CH1 = [
+      { id: "tr_jlp", name: "Just Like Paradise", tier: "Bronze / 5G", how: "Complete Mission 02: Gone Fishing (automatic story)." },
+      { id: "tr_pl", name: "Paradise Lost", tier: "Bronze / 20G", how: "Complete Mission 23: Discharge Time / Chapter 1 (automatic story)." },
+      { id: "tr_bait", name: "Baited My Tackle", tier: "Bronze", how: "Catch a >2 lb Stoplight Parrotfish for Cal in Gambit Bay (after Feng Shui)." },
+      { id: "tr_pma", name: "Positive Mental Attitude", tier: "Bronze", how: "Complete all 18 Meditations across 10 spots — grab missable #1 on Jason's deck!" },
+      { id: "tr_boat", name: "This Was No Boat Accident", tier: "Bronze", how: "Finish Kenton's dive questline (starts after Island Dreams; finishes Ch 3)." },
+      { id: "tr_sf", name: "Strangers & Freaks", tier: "Bronze", how: "Finish 8 counting Stranger questlines (Kirk & Dr. Merle both start in Ch 1)." },
+      { id: "tr_pest", name: "Pest Control", tier: "Bronze", how: "Rob 1 hideout from every gang (start with Kingfishers in Sunrise RV Park / Manatee / Shacks)." },
+      { id: "tr_whip", name: "Whip It Good & You WAiNker!", tier: "Bronze", how: "Scan vehicles (100/200) and WAiNK landmarks (100) via D-pad Up + R1/RB starting in Ch 1." }
+    ];
+
+    const COMPLETION_100 = [
+      { cat: "Story & Tasks", id: "r01", req: "Story Completion (91/91 Main Missions)", ch1: "Complete Missions 01–23 in Chapter 1" },
+      { cat: "Story & Tasks", id: "r02", req: "100 Optional Tasks Completed", ch1: "Do all Lucia's Release, House Repairs, Shirley, Lost Drugs & Clock Out" },
+      { cat: "Story & Tasks", id: "r03", req: "39 of 39 Gang Operations Cleared", ch1: "Clear all 3 Kingfishers Hideouts (loot every Key Valuable!)" },
+      { cat: "Story & Tasks", id: "r04", req: "22 of 22 Bank Jobs Fully Completed", ch1: "Unlocks Ch 3 (Credit Check)" },
+      { cat: "Story & Tasks", id: "r05", req: "7 of 7 Payday Loan Jobs Fully Completed", ch1: "Unlocks Ch 3 (Credit Check)" },
+      { cat: "Story & Tasks", id: "r06", req: "34 of 35 Smash 'N' Grabs Fully Completed", ch1: "Pawn Shops unlock Ch 2; Jewelry Ch 3" },
+      { cat: "Story & Tasks", id: "r07", req: "50 of 91 Stick Ups Fully Completed", ch1: "Rob Key Lento convenience/liquor/fast food stores (stay non-lethal!)" },
+      { cat: "Story & Tasks", id: "r08", req: "$100,000 Narcotics Fenced", ch1: "Sell Find the Lost Drugs & Kingfishers cocaine to Donnie before Swamped" },
+      { cat: "Story & Tasks", id: "r09", req: "$100,000 Jewelry Fenced", ch1: "Wait for Yasmani in Ch 3 for High payouts" },
+      { cat: "Story & Tasks", id: "r10", req: "$250,000 Marked Bills Fenced", ch1: "Hold Marked Bills until Yasmani (Ch 3)" },
+      { cat: "Story & Tasks", id: "r11", req: "8 of 8 Vaults Hit", ch1: "Unlocks late Ch 4" },
+      { cat: "Story & Tasks", id: "r12", req: "$200,000 Vehicles Fenced", ch1: "Unlocks Ch 2 (Moses)" },
+      { cat: "Exploration & Activities", id: "r13", req: "5 of 7 Kenton Sets Completed", ch1: "Unlocks after Island Dreams — clear early Keys wrecks now" },
+      { cat: "Exploration & Activities", id: "r14", req: "15 of 18 Collectible Card Sets Found (480 total)", ch1: "Grab Delights Dancers card at Key Lento tower & local Keys spots" },
+      { cat: "Exploration & Activities", id: "r15", req: "100 WAiNK Locations Scanned", ch1: "Scan Keys landmarks, curiosities, sculptures & #NOFLUSHERS tags early" },
+      { cat: "Exploration & Activities", id: "r16", req: "33 of 33 Underwater Discoveries Found", ch1: "Count alongside Kenton dive sites around the Keys" },
+      { cat: "Exploration & Activities", id: "r17", req: "30 of 34 Magazines, Books & Comics Found", ch1: "Read all 5 missable Jason's House magazines + RX Men + 3 Keys Book Swaps (8 right here!)" },
+      { cat: "Exploration & Activities", id: "r18", req: "15 of 18 Meditation Spots Completed", ch1: "Do Missable Meditation #1 (Jason's deck) + #2 Smooth Sand (Capri)" },
+      { cat: "Exploration & Activities", id: "r19", req: "100 of 125 Cocaine Flamingos Destroyed", ch1: "Shoot pink flamingos spotted across Key Lento & Grassrivers" },
+      { cat: "Exploration & Activities", id: "r20", req: "2 of 2 Unique Playlists Completed", ch1: "Scan music posters around Vice-Dale / Leonida" },
+      { cat: "Exploration & Activities", id: "r21", req: "70 of 79 Discovered Styles", ch1: "Watch for Tattoo/Styling magazines & luxury watches" },
+      { cat: "Exploration & Activities", id: "r22", req: "30 of 40 Unique Races Won", ch1: "Enter street/water unsanctioned races across Mariana County" },
+      { cat: "Exploration & Activities", id: "r23", req: "10 of 13 Race Challenge Gold Medals", ch1: "Beat standard race challenge times" },
+      { cat: "Exploration & Activities", id: "r24", req: "42 of 42 Shooting Range Gold Medals", ch1: "Griffin Shooting Range / Rodgers Ranch" },
+      { cat: "Exploration & Activities", id: "r25", req: "4 of 4 Video Games Played", ch1: "Play Street Trash III in Feng Shui + 2 other home console games + Bang for your Buck arcade" },
+      { cat: "Exploration & Activities", id: "r26", req: "5 of 7 Pool Opponents Defeated", ch1: "Challenge bar pool players (note: Coming Home pool gets interrupted)" },
+      { cat: "Exploration & Activities", id: "r27", req: "2 of 3 Mini Golf Locations Played", ch1: "Dino Golf, Frontier Adventure Golf, King Gator Adventure Golf" },
+      { cat: "Exploration & Activities", id: "r28", req: "90 of 100 Basketball Hoops", ch1: "Hit Keys/Hamlet court POIs whenever passing" },
+      { cat: "Exploration & Activities", id: "r29", req: "42 of 42 Drone Time Trials Completed", ch1: "14 Top Fun Drone Races across Leonida" },
+      { cat: "Exploration & Activities", id: "r30", req: "300 of 397 Stunts Completed", ch1: "Hit Keys ramps, bridges & base jumps" },
+      { cat: "Exploration & Activities", id: "r31", req: "70 of 80 Challenges Completed", ch1: "Progress Combat, Exploration, Fitness & Survival naturally in Ch 1" },
+      { cat: "Exploration & Activities", id: "r32", req: "15 of 15 Bret's Target Decks", ch1: "Unlocks Ch 2 (Coffee Break)" },
+      { cat: "Discovery", id: "r33", req: "200 of 277 Base Model Vehicles Scanned", ch1: "Hold Up + R1/RB on every car, boat & seaplane in Ch 1 (including Clear Skies bikes!)" },
+      { cat: "Discovery", id: "r34", req: "50 of 66 Standard Issue Weapons Found", ch1: "Browse/buy standard weapons at Chuck's Tackle & Shot once BuckMe opens" },
+      { cat: "Discovery", id: "r35", req: "100 of 255 Animals Studied", ch1: "Pull out Binoculars (L1 + Up + R1) on gators, birds, fish, sharks & Keys dogs/cats!" }
+    ];
+
+    // ==================== STATE ====================
+
+    function defaultState() {
+      return {
+        activeTab: "overview",
+        theme: "vice",
+        spoilerSafe: true,
+        searchQuery: "",
+        missionFilter: "all",
+        expandedMissions: { m01: true, m02: true },
+        checked: {},
+        confirmReset: false,
+        drawerOpen: false
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const p = JSON.parse(raw);
+        const base = defaultState();
+        return {
+          activeTab: TABS.some(t => t.id === p.activeTab) ? p.activeTab : base.activeTab,
+          theme: THEME_META[p.theme] ? p.theme : base.theme,
+          spoilerSafe: typeof p.spoilerSafe === "boolean" ? p.spoilerSafe : base.spoilerSafe,
+          searchQuery: typeof p.searchQuery === "string" ? p.searchQuery : "",
+          missionFilter: typeof p.missionFilter === "string" ? p.missionFilter : "all",
+          expandedMissions: p.expandedMissions && typeof p.expandedMissions === "object" ? p.expandedMissions : base.expandedMissions,
+          checked: p.checked && typeof p.checked === "object" ? p.checked : {},
+          confirmReset: false,
+          drawerOpen: false
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          activeTab: state.activeTab,
+          theme: state.theme,
+          spoilerSafe: state.spoilerSafe,
+          searchQuery: state.searchQuery,
+          missionFilter: state.missionFilter,
+          expandedMissions: state.expandedMissions,
+          checked: state.checked
+        }));
+      } catch (e) {}
+    }
+
+    function allTrackableIds() {
+      const ids = [];
+      MISSIONS.forEach(m => ids.push(m.id));
+      CUTOFFS.forEach(g => g.items.forEach(i => ids.push(i.id)));
+      SIDE_QUESTS.forEach(sq => sq.parts.forEach(p => ids.push(p.id)));
+      WEAPONS.forEach(w => ids.push(w.id));
+      HIDEOUTS.forEach(h => ids.push(h.id));
+      COLLECTIBLES_CH1.forEach(c => ids.push(c.id));
+      RELATIONSHIP_ACTIONS.filter(r => r.type === "gain").forEach(r => ids.push(r.id));
+      TROPHIES_CH1.forEach(t => ids.push(t.id));
+      COMPLETION_100.forEach(r => ids.push(r.id));
+      return ids;
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function badgeStyle(type) {
+      switch (type) {
+        case "Point of No Return":
+        case "Cutoff":
+        case "Cutoff Passed":
+          return "background-color: color-mix(in srgb, var(--error) 16%, transparent); color: var(--error); border-color: color-mix(in srgb, var(--error) 36%, transparent);";
+        case "Missable Weapon":
+        case "Missable Loot":
+        case "Missable Unlock":
+          return "background-color: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning); border-color: color-mix(in srgb, var(--warning) 36%, transparent);";
+        case "Relationship +":
+          return "background-color: color-mix(in srgb, var(--rose) 16%, transparent); color: var(--rose); border-color: color-mix(in srgb, var(--rose) 36%, transparent);";
+        case "Trophy":
+        case "Chapter Finale":
+          return "background-color: color-mix(in srgb, var(--success) 16%, transparent); color: var(--success); border-color: color-mix(in srgb, var(--success) 36%, transparent);";
+        case "Choice":
+        case "Safe Code":
+        case "Fence Unlock":
+        case "App Unlock":
+          return "background-color: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 34%, transparent);";
+        default:
+          return "background-color: color-mix(in srgb, var(--muted) 14%, transparent); color: var(--muted); border-color: var(--border-soft);";
+      }
+    }
+
+    function getActiveCutoffGate() {
+      for (const g of CUTOFFS) {
+        const remaining = g.items.filter(i => !state.checked[i.id]);
+        if (!state.checked[g.triggerMissionId] && remaining.length > 0) {
+          return { gate: g, remaining };
+        }
+      }
+      for (const g of CUTOFFS) {
+        const remaining = g.items.filter(i => !state.checked[i.id]);
+        if (remaining.length > 0) return { gate: g, remaining };
+      }
+      return null;
+    }
+
+    function showBanner(msg, tone) {
+      const el = document.getElementById("status-banner");
+      el.className = "callout";
+      if (tone === "error") {
+        el.style.cssText = "background-color: color-mix(in srgb, var(--error) 12%, transparent); border-color: color-mix(in srgb, var(--error) 40%, transparent); color: var(--error); display:flex; align-items:center; justify-content:space-between; gap:10px;";
+      } else {
+        el.style.cssText = "background-color: color-mix(in srgb, var(--success) 12%, transparent); border-color: color-mix(in srgb, var(--success) 40%, transparent); color: var(--success); display:flex; align-items:center; justify-content:space-between; gap:10px;";
+      }
+      el.innerHTML = "<span>" + esc(msg) + "</span><button type='button' id='dismiss-banner' class='btn btn-sm'>Dismiss</button>";
+      document.getElementById("dismiss-banner").addEventListener("click", function () {
+        el.className = "hidden";
+      });
+    }
+
+    // ==================== SHELL & COMPANION STRIP ====================
+
+    function updateShell() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      const metaTheme = document.getElementById("meta-theme-color");
+      if (metaTheme) metaTheme.setAttribute("content", THEME_META[state.theme] || "#0b0e17");
+
+      document.body.classList.toggle("spoiler-safe", state.spoilerSafe);
+
+      // Progress calculations
+      const allIds = allTrackableIds();
+      const totalDone = allIds.filter(id => state.checked[id]).length;
+      const pct = allIds.length ? Math.round((totalDone / allIds.length) * 100) : 0;
+
+      const mDone = MISSIONS.filter(m => state.checked[m.id]).length;
+      const missIds = [];
+      CUTOFFS.forEach(g => g.items.forEach(i => missIds.push(i.id)));
+      const missDone = missIds.filter(id => state.checked[id]).length;
+
+      document.getElementById("mobile-progress-sub").textContent = totalDone + " / " + allIds.length + " (" + pct + "%) • M " + mDone + "/23";
+      document.getElementById("mobile-progress-bar").style.width = pct + "%";
+      document.getElementById("rail-progress-text").textContent = totalDone + "/" + allIds.length + " (" + pct + "%)";
+      document.getElementById("rail-progress-bar").style.width = pct + "%";
+      document.getElementById("rail-missions-mini").textContent = "Missions: " + mDone + "/23";
+      document.getElementById("rail-cutoffs-mini").textContent = "Cutoffs: " + missDone + "/" + missIds.length;
+
+      // Tab counters
+      const tabCounts = {
+        walkthrough: mDone + "/" + MISSIONS.length,
+        missables: missDone + "/" + missIds.length,
+        sidequests: SIDE_QUESTS.reduce((acc, s) => acc + s.parts.filter(p => state.checked[p.id]).length, 0) + "/" + SIDE_QUESTS.reduce((acc, s) => acc + s.parts.length, 0),
+        arsenal: (WEAPONS.filter(w => state.checked[w.id]).length + HIDEOUTS.filter(h => state.checked[h.id]).length + COLLECTIBLES_CH1.filter(c => state.checked[c.id]).length) + "/" + (WEAPONS.length + HIDEOUTS.length + COLLECTIBLES_CH1.length),
+        systems: RELATIONSHIP_ACTIONS.filter(r => r.type === "gain" && state.checked[r.id]).length + "/" + RELATIONSHIP_ACTIONS.filter(r => r.type === "gain").length,
+        completion100: COMPLETION_100.filter(r => state.checked[r.id]).length + "/" + COMPLETION_100.length
+      };
+
+      const renderNavButtons = () => TABS.map(t => {
+        const active = state.activeTab === t.id;
+        const cnt = tabCounts[t.id] ? `<span class="mono tabular-nums" style="opacity:0.8; font-size:12px;">${tabCounts[t.id]}</span>` : "";
+        return `<button type="button" data-tab="${t.id}" class="nav-pill ${active ? "active" : ""}"><span>${esc(t.label)}</span>${cnt}</button>`;
+      }).join("");
+
+      document.querySelector(".js-nav-strip").innerHTML = renderNavButtons();
+      document.querySelector(".js-nav-rail").innerHTML = renderNavButtons();
+
+      // Theme buttons
+      const themes = [
+        { id: "vice", label: "Vice" },
+        { id: "slate", label: "Dark" },
+        { id: "light", label: "Light" }
+      ];
+      document.querySelectorAll(".js-theme-seg").forEach(seg => {
+        seg.innerHTML = themes.map(th => `<button type="button" data-theme-set="${th.id}" class="${state.theme === th.id ? "active" : ""}">${th.label}</button>`).join("");
+      });
+
+      // Spoiler toggle buttons
+      document.querySelectorAll(".js-spoiler-btn").forEach(btn => {
+        btn.textContent = state.spoilerSafe ? "Spoiler-Safe: ON" : "Spoiler-Safe: OFF";
+        btn.style.cssText = state.spoilerSafe
+          ? "background-color: color-mix(in srgb, var(--primary) 16%, transparent); border-color: color-mix(in srgb, var(--primary) 42%, transparent); color: var(--primary);"
+          : "background-color: var(--surface-2); border-color: var(--border); color: var(--muted);";
+      });
+
+      // Reset buttons
+      document.querySelectorAll(".js-reset-btn").forEach(btn => {
+        btn.className = state.confirmReset ? "btn btn-danger-solid btn-sm js-reset-btn" : "btn btn-danger btn-sm js-reset-btn";
+        btn.textContent = state.confirmReset ? "Confirm Clear?" : "Reset";
+      });
+
+      // Companion strip: Next Up Mission & Active Cutoff Radar
+      const nextMission = MISSIONS.find(m => !state.checked[m.id]);
+      const cutoffInfo = getActiveCutoffGate();
+
+      const nextCard = nextMission ? `
+        <div class="companion-box" style="border-left: 4px solid var(--primary);">
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.04em;">Next Story Mission</div>
+            <div style="font-size:16px; font-weight:800; margin-top:2px;">${esc(nextMission.num)}. ${esc(nextMission.title)}</div>
+            <div style="font-size:12px; color:var(--muted);">Map: <strong style="color:var(--text);">${esc(nextMission.mapName)}</strong> • Play as: ${esc(nextMission.character)}</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" id="jump-next-mission" data-jump-mission="${nextMission.id}" class="btn btn-primary btn-sm">Jump to Mission</button>
+            <button type="button" data-mark-next="${nextMission.id}" class="btn btn-sm">Mark Done</button>
+          </div>
+        </div>
+      ` : `
+        <div class="companion-box" style="border-left: 4px solid var(--success);">
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--success); text-transform:uppercase; letter-spacing:0.04em;">Chapter 1 Story Complete</div>
+            <div style="font-size:16px; font-weight:800; margin-top:2px;">All 23 Chapter 1 Missions Cleared</div>
+            <div style="font-size:12px; color:var(--muted);">Ready for Chapter 2: Paradise Lost with your Family Savings &amp; Unique Weapons.</div>
+          </div>
+        </div>
+      `;
+
+      const radarCard = cutoffInfo ? `
+        <div class="companion-box" style="border-left: 4px solid ${cutoffInfo.gate.severity === "critical" ? "var(--error)" : "var(--warning)"};">
+          <div>
+            <div style="font-size:12px; font-weight:700; color:${cutoffInfo.gate.severity === "critical" ? "var(--error)" : "var(--warning)"}; text-transform:uppercase; letter-spacing:0.04em;">Active Cutoff Radar (${cutoffInfo.remaining.length} left)</div>
+            <div style="font-size:14px; font-weight:700; margin-top:2px;">${esc(cutoffInfo.gate.gate)}</div>
+            <div style="font-size:12px; color:var(--muted);">Deadline: ${esc(cutoffInfo.gate.deadline)}</div>
+          </div>
+          <div>
+            <button type="button" id="jump-cutoff-btn" data-jump-gate="${cutoffInfo.gate.id}" class="btn btn-sm">Inspect ${cutoffInfo.remaining.length} Remaining</button>
+          </div>
+        </div>
+      ` : `
+        <div class="companion-box" style="border-left: 4px solid var(--success);">
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--success); text-transform:uppercase; letter-spacing:0.04em;">Cutoff Radar Clear</div>
+            <div style="font-size:14px; font-weight:700; margin-top:2px;">All 28 Missable Cutoff Items Checked</div>
+            <div style="font-size:12px; color:var(--muted);">Zero Chapter 1 missables left behind.</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("companion-strip").innerHTML = nextCard + radarCard;
+    }
+
+    // ==================== QUICK CODES DRAWER ====================
+
+    function renderDrawer() {
+      const drawer = document.getElementById("codes-drawer");
+      drawer.classList.toggle("hidden", !state.drawerOpen);
+      if (!state.drawerOpen) return;
+
+      document.getElementById("drawer-codes-list").innerHTML = CODES.map(c => `
+        <div class="code-tile">
+          <div style="min-width:0;">
+            <div class="code-digits mono">${esc(c.code)}</div>
+            <div style="font-size:13px; font-weight:700;">${esc(c.target)}</div>
+            <div style="font-size:12px; color:var(--muted);">${esc(c.source)}</div>
+          </div>
+          <button type="button" data-copy-code="${esc(c.code)}" class="btn btn-sm" style="flex-shrink:0;">Copy</button>
+        </div>
+      `).join("");
+
+      const cutoffInfo = getActiveCutoffGate();
+      const summaryEl = document.getElementById("drawer-cutoff-summary");
+      if (cutoffInfo) {
+        summaryEl.innerHTML = `
+          <div style="font-size:12px; font-weight:700; color:var(--warning); text-transform:uppercase; letter-spacing:0.05em;">Next Cutoff Checklist (${cutoffInfo.remaining.length} Left)</div>
+          <div class="subcard" style="display:flex; flex-direction:column; gap:6px; font-size:12px;">
+            <div style="font-weight:700;">${esc(cutoffInfo.gate.gate)}</div>
+            ${cutoffInfo.remaining.slice(0, 6).map(item => `
+              <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; padding:4px 0;">
+                <input type="checkbox" data-check="${item.id}" ${state.checked[item.id] ? "checked" : ""} />
+                <span>${esc(item.label)}</span>
+              </label>
+            `).join("")}
+            ${cutoffInfo.remaining.length > 6 ? `<div style="color:var(--muted);">+ ${cutoffInfo.remaining.length - 6} more in Missables &amp; Cutoffs tab</div>` : ""}
+          </div>
+        `;
+      } else {
+        summaryEl.innerHTML = `<div class="subcard" style="font-size:12px; color:var(--success); font-weight:700;">All Chapter 1 missable cutoffs completed!</div>`;
+      }
+    }
+
+    // ==================== TAB RENDERERS ====================
+
+    function renderProgressionSvg() {
+      return `
+        <div class="svg-scroll">
+          <svg viewBox="0 0 960 220" style="width:100%; min-width:700px; height:auto; display:block;" role="img" aria-label="Chapter 1 Mission Flow and Cutoff Gates">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted)" />
+              </marker>
+            </defs>
+            <line x1="170" y1="68" x2="205" y2="68" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="365" y1="68" x2="400" y2="68" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="560" y1="68" x2="595" y2="68" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="755" y1="68" x2="790" y2="68" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow)" />
+
+            <rect x="10" y="20" width="160" height="96" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5" />
+            <text x="22" y="42" font-size="12" font-weight="700" fill="var(--primary)">PHASE I (01–07)</text>
+            <text x="22" y="62" font-size="12" fill="var(--text)">Prologue &amp; Key Lento</text>
+            <text x="22" y="80" font-size="12" fill="var(--muted)">Safehouse, Gun,</text>
+            <text x="22" y="98" font-size="12" fill="var(--muted)">Car, 0420 / 7700</text>
+
+            <rect x="208" y="20" width="157" height="96" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5" />
+            <text x="220" y="42" font-size="12" font-weight="700" fill="var(--primary)">PHASE II (08–10)</text>
+            <text x="220" y="62" font-size="12" fill="var(--text)">Arnold, Dive &amp; Prep</text>
+            <text x="220" y="80" font-size="12" fill="var(--muted)">Spare Arnold!</text>
+            <text x="220" y="98" font-size="12" fill="var(--muted)">Kenton &amp; Feng Shui</text>
+
+            <rect x="330" y="136" width="142" height="68" rx="8" fill="color-mix(in srgb, var(--warning) 14%, transparent)" stroke="var(--warning)" stroke-width="1.5" />
+            <text x="340" y="156" font-size="12" font-weight="700" fill="var(--warning)">CUTOFF 1</text>
+            <text x="340" y="174" font-size="12" fill="var(--text)">5 Repairs +</text>
+            <text x="340" y="192" font-size="12" fill="var(--text)">$475 Necklace</text>
+            <line x1="382" y1="68" x2="382" y2="136" stroke="var(--warning)" stroke-width="1.5" stroke-dasharray="4 3" />
+
+            <rect x="403" y="20" width="157" height="96" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5" />
+            <text x="415" y="42" font-size="12" font-weight="700" fill="var(--primary)">PHASE III (11–14)</text>
+            <text x="415" y="62" font-size="12" fill="var(--text)">Lucia &amp; BuckMe</text>
+            <text x="415" y="80" font-size="12" fill="var(--muted)">Coming Home, Bank,</text>
+            <text x="415" y="98" font-size="12" fill="var(--muted)">Meditation #1</text>
+
+            <rect x="520" y="136" width="150" height="68" rx="8" fill="color-mix(in srgb, var(--warning) 14%, transparent)" stroke="var(--warning)" stroke-width="1.5" />
+            <text x="530" y="156" font-size="12" font-weight="700" fill="var(--warning)">CUTOFF 2 &amp; 3</text>
+            <text x="530" y="174" font-size="12" fill="var(--text)">Fence to Donnie</text>
+            <text x="530" y="192" font-size="12" fill="var(--text)">Grab H&amp;L .38 Gun</text>
+            <line x1="578" y1="68" x2="578" y2="136" stroke="var(--warning)" stroke-width="1.5" stroke-dasharray="4 3" />
+
+            <rect x="598" y="20" width="157" height="96" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5" />
+            <text x="610" y="42" font-size="12" font-weight="700" fill="var(--primary)">PHASE IV (15–20)</text>
+            <text x="610" y="62" font-size="12" fill="var(--text)">Bikers &amp; Kingfishers</text>
+            <text x="610" y="80" font-size="12" fill="var(--muted)">Swamped, Don Gone,</text>
+            <text x="610" y="98" font-size="12" fill="var(--muted)">Recalibration</text>
+
+            <rect x="705" y="136" width="165" height="68" rx="8" fill="color-mix(in srgb, var(--error) 16%, transparent)" stroke="var(--error)" stroke-width="1.5" />
+            <text x="716" y="156" font-size="12" font-weight="700" fill="var(--error)">POINT OF NO RETURN</text>
+            <text x="716" y="174" font-size="12" fill="var(--text)">Save Slot 5 + $5k</text>
+            <text x="716" y="192" font-size="12" fill="var(--text)">5 Mags + Shirley</text>
+            <line x1="773" y1="68" x2="773" y2="136" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 3" />
+
+            <rect x="793" y="20" width="157" height="96" rx="10" fill="color-mix(in srgb, var(--error) 10%, transparent)" stroke="var(--error)" stroke-width="1.5" />
+            <text x="805" y="42" font-size="12" font-weight="700" fill="var(--error)">PHASE V (21–23)</text>
+            <text x="805" y="62" font-size="12" fill="var(--text)">3-Mission Lock-In</text>
+            <text x="805" y="80" font-size="12" fill="var(--muted)">Tourist Trap -&gt;</text>
+            <text x="805" y="98" font-size="12" fill="var(--muted)">Discharge Time (Ch 2)</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderOverview() {
+      const statsHtml = CHAPTER_STATS.map(s => `
+        <div class="subcard" style="display:flex; flex-direction:column; gap:4px;">
+          <div style="font-size:12px; font-weight:700; color:var(--muted);">${esc(s.label)}</div>
+          <div class="tabular-nums" style="font-size:24px; font-weight:800;">${esc(s.value)}</div>
+          <div style="font-size:12px; color:var(--muted);">${esc(s.sub)}</div>
+        </div>
+      `).join("");
+
+      const iconsHtml = MAP_ICONS.map(m => `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; padding:8px 0; border-bottom:1px solid var(--border-soft); font-size:13px;">
+          <strong>${esc(m.type)}</strong>
+          <span style="color:var(--muted);">${esc(m.meaning)}</span>
+        </div>
+      `).join("");
+
+      const savesHtml = SAVE_STRATEGY.map(s => `
+        <tr>
+          <td class="mono" style="font-weight:700; color:var(--accent); white-space:nowrap;">${esc(s.slot)}</td>
+          <td style="font-weight:700; white-space:nowrap;">${esc(s.when)}</td>
+          <td style="color:var(--muted);">${esc(s.why)}</td>
+        </tr>
+      `).join("");
+
+      const keepHtml = PONR_LEDGER.keep.map(k => `
+        <li style="padding-bottom:8px; border-bottom:1px solid var(--border-soft);">
+          <div style="font-size:13px; font-weight:700; color:var(--success);">&#10003; ${esc(k.item)}</div>
+          <div style="font-size:12px; color:var(--muted);">${esc(k.note)}</div>
+        </li>
+      `).join("");
+
+      const loseHtml = PONR_LEDGER.lose.map(l => `
+        <li style="padding-bottom:8px; border-bottom:1px solid var(--border-soft);">
+          <div style="font-size:13px; font-weight:700; color:var(--error);">&#10005; ${esc(l.item)}</div>
+          <div style="font-size:12px; color:var(--muted);">${esc(l.note)}</div>
+        </li>
+      `).join("");
+
+      return `
+        <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+          <h2 style="margin:0; font-size:18px; font-weight:800;">Chapter 1 at a Glance</h2>
+          <div class="grid-4">${statsHtml}</div>
+          <div class="subcard" style="font-size:13px; color:var(--muted);">
+            <strong style="color:var(--text);">Mission Count Note:</strong> ${esc(MISSION_COUNT_NOTE)}
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <h2 style="margin:0; font-size:18px; font-weight:800;">Chapter Progression &amp; Cutoff Gates</h2>
+            <span style="font-size:12px; color:var(--muted);">Swipe diagram horizontally if needed</span>
+          </div>
+          ${renderProgressionSvg()}
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+            <h2 style="margin:0; font-size:17px; font-weight:800;">Mandatory UI Setup &amp; Map Legend</h2>
+            <div class="callout" style="background-color: color-mix(in srgb, var(--accent) 11%, transparent); border-color: color-mix(in srgb, var(--accent) 32%, transparent);">
+              <strong style="color:var(--accent);">Turn ON All HUD Notifications First:</strong> Open UI Settings and enable all Progress, Relationship, and Collectible notifications so you never miss a Criminal Profile shift or Relationship heart popup.
+            </div>
+            <div>${iconsHtml}</div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+            <h2 style="margin:0; font-size:17px; font-weight:800;">Manual Save Slot Strategy (15 Slots Available)</h2>
+            <p style="margin:0; font-size:13px; color:var(--muted);">GTA VI has <strong>no mission replay</strong> and <strong>no mission gold medals</strong>. Protect your run with 5 clean anchor saves:</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Slot</th><th>When to Save</th><th>Purpose</th></tr></thead>
+                <tbody>${savesHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <h2 style="margin:0; font-size:18px; font-weight:800;">Point of No Return Ledger (&ldquo;Tourist Trap&rdquo;)</h2>
+            <span class="badge" style="${badgeStyle("Point of No Return")}">Triggered at Take Up Mattia's Offer</span>
+          </div>
+          <div class="grid-2">
+            <div class="subcard" style="display:flex; flex-direction:column; gap:10px;">
+              <h3 style="margin:0; font-size:15px; font-weight:800; color:var(--success);">What You KEEP into Chapter 2</h3>
+              <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;">${keepHtml}</ul>
+            </div>
+            <div class="subcard" style="display:flex; flex-direction:column; gap:10px;">
+              <h3 style="margin:0; font-size:15px; font-weight:800; color:var(--error);">What You LOSE (or Pauses)</h3>
+              <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;">${loseHtml}</ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function inlineCalloutAfter(missionId) {
+      if (missionId === "m10") {
+        return `<div class="callout" style="background-color: color-mix(in srgb, var(--warning) 12%, transparent); border-color: color-mix(in srgb, var(--warning) 42%, transparent);"><strong style="color:var(--warning); display:block; margin-bottom:4px;">CUTOFF #1 WINDOW — DO BEFORE STARTING MISSION 11 (COMING HOME)!</strong>Complete all <strong>5 House Repairs</strong> (Steps, Leaky Roof, Railing, Wall, Paint Wall), <strong>Just a Scratch</strong> if skipped, and all <strong>5 Lucia's Release Optional Tasks</strong>: <em>Get the Chop</em>, <strong><em>Buy Lucia a Necklace</em> ($475 at The Siren's Chest — helps in Ch 2!)</strong>, <em>Buy Flowers</em>, <em>Pick Up Groceries</em>, and <em>Get Lucia's Clothes</em> (keep in your car trunk). Sleep until Lucia calls.</div>`;
+      }
+      if (missionId === "m15") {
+        return `<div class="callout" style="background-color: color-mix(in srgb, var(--accent) 10%, transparent); border-color: color-mix(in srgb, var(--accent) 36%, transparent);"><strong style="color:var(--accent); display:block; margin-bottom:4px;">OPTIONAL STORY CALL NEXT DAY — CLOCK OUT</strong>Stay in free roam after <em>Day Release</em> and <strong>ACCEPT</strong> Lucia's phone call (declining skips it). Drive ANY vehicle (not on foot!) to Key Lento Community Center <strong>before 4:00 PM</strong> and take her home for a Relationship boost + Optional Task credit.</div>`;
+      }
+      if (missionId === "m17") {
+        return `<div class="callout" style="background-color: color-mix(in srgb, var(--error) 12%, transparent); border-color: color-mix(in srgb, var(--error) 42%, transparent);"><strong style="color:var(--error); display:block; margin-bottom:4px;">CUTOFF #2 ALERT — FENCE NARCOTICS TO DONNIE BEFORE MISSION 18 (SWAMPED)!</strong>Complete <strong>Find the Lost Drugs</strong> (4 swamp zones / 9 packages) and raid Kingfishers hideouts NOW so you can sell all narcotics to <strong>Donnie's Trailer</strong>. Donnie pays better than Brian, and his drop-off closes permanently after <em>Swamped</em>.</div>`;
+      }
+      if (missionId === "m19") {
+        return `<div class="callout" style="background-color: color-mix(in srgb, var(--accent) 10%, transparent); border-color: color-mix(in srgb, var(--accent) 36%, transparent);"><strong style="color:var(--accent); display:block; margin-bottom:4px;">OPTIONAL TASK UNLOCKED — DONNIE'S LOST DRUGS ($1,200)</strong>Take a boat off the north coast of Key Lento near <strong>Corsair Key</strong>, park by the SE floating debris, dive down to the sunken boat's rear deck compartment, grab the cocaine bag, and deliver it to <strong>Brian's Lockup (code 7700)</strong> for $1,200.</div>`;
+      }
+      if (missionId === "m20") {
+        return `<div class="callout" style="background-color: color-mix(in srgb, var(--error) 15%, transparent); border-color: color-mix(in srgb, var(--error) 48%, transparent);"><strong style="color:var(--error); display:block; margin-bottom:4px;">FINAL FREE ROAM GATE — POINT OF NO RETURN AT TOURIST TRAP!</strong>Before touching <strong>Take Up Mattia's Offer</strong>: (1) Make untouched manual save in Slot 5, (2) Move <strong>$5,000</strong> into <strong>BuckMe Family Savings</strong> &amp; spend leftover pocket/checking cash, (3) Read all <strong>5 House Magazines</strong>, (4) Do <strong>Meditation #1</strong> on the deck, (5) Finish <strong>Shirley's 2 jobs</strong>, <strong>Find the Lost Drugs</strong>, <strong>Donnie's Lost Drugs</strong>, and <strong>Clock Out</strong>.</div>`;
+      }
+      return "";
+    }
+
+    function matchesMissionFilter(m) {
+      const q = state.searchQuery.trim().toLowerCase();
+      if (q) {
+        const hay = [m.title, m.mapName, m.character, m.synopsis, m.rewards, m.tips, m.objectives.join(" ")].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      switch (state.missionFilter) {
+        case "missable": return m.badges.some(b => /Missable|Cutoff|Point of No Return/i.test(b));
+        case "choice": return m.badges.includes("Choice");
+        case "relationship": return m.badges.includes("Relationship +");
+        case "loot": return m.badges.some(b => /Weapon|Trophy|Safe Code|Fence|App|Missable Loot/i.test(b));
+        case "incomplete": return !state.checked[m.id];
+        default: return true;
+      }
+    }
+
+    function renderWalkthrough() {
+      const filters = [
+        { id: "all", label: "All (23)" },
+        { id: "incomplete", label: "Incomplete Only" },
+        { id: "missable", label: "Cutoffs & Missables" },
+        { id: "choice", label: "Has Choice" },
+        { id: "relationship", label: "Relationship +" },
+        { id: "loot", label: "Loot / Codes / Trophies" }
+      ];
+
+      const filtered = MISSIONS.filter(matchesMissionFilter);
+      const phases = [];
+      filtered.forEach(m => {
+        let p = phases.find(x => x.name === m.phase);
+        if (!p) { p = { name: m.phase, items: [] }; phases.push(p); }
+        p.items.push(m);
+      });
+
+      const bodyHtml = phases.length ? phases.map(p => `
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; align-items:center; gap:10px; padding-top:6px;">
+            <h3 style="margin:0; font-size:15px; font-weight:800; color:var(--primary);">${esc(p.name)}</h3>
+            <div style="flex:1; height:1px; background-color:var(--border);"></div>
+          </div>
+          ${p.items.map(m => {
+            const done = !!state.checked[m.id];
+            const open = !!state.expandedMissions[m.id];
+            const badges = m.badges.map(b => `<span class="badge" style="${badgeStyle(b)}">${esc(b)}</span>`).join("");
+            const objs = m.objectives.map((o, idx) => `
+              <li style="display:flex; align-items:flex-start; gap:10px; font-size:14px; line-height:1.5;">
+                <span class="mono" style="font-weight:700; font-size:12px; padding:2px 7px; border-radius:6px; background-color:var(--bg); border:1px solid var(--border-soft); color:var(--muted); flex-shrink:0; margin-top:2px;">${idx + 1}</span>
+                <span>${o}</span>
+              </li>
+            `).join("");
+            return `
+              <article id="mission-${m.id}" class="card" style="display:flex; flex-direction:column; gap:10px; ${done ? "opacity:0.78;" : ""}">
+                <div style="display:flex; align-items:flex-start; gap:12px;">
+                  <input type="checkbox" data-check="${m.id}" ${done ? "checked" : ""} aria-label="Mark ${esc(m.title)} complete" />
+                  <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:6px;">
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-width:0;">
+                        <span class="mono" style="font-size:12px; font-weight:800; padding:2px 8px; border-radius:6px; background-color:var(--surface-2); border:1px solid var(--border-soft);">${esc(m.num)}</span>
+                        <h4 style="margin:0; font-size:16px; font-weight:800;" class="${done ? "done-text" : ""}">${esc(m.title)}</h4>
+                        <span style="font-size:12px; color:var(--muted);">Map: <strong style="color:var(--text);">${esc(m.mapName)}</strong></span>
+                      </div>
+                      <button type="button" data-toggle-mission="${m.id}" class="btn btn-sm no-print">${open ? "Collapse" : "Step-by-Step"}</button>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                      <span class="badge" style="background-color: color-mix(in srgb, var(--primary) 15%, transparent); color:var(--primary); border-color: color-mix(in srgb, var(--primary) 32%, transparent);">Play as: ${esc(m.character)}</span>
+                      ${badges}
+                    </div>
+                    <p style="margin:0; font-size:13px; color:var(--muted);">${esc(m.synopsis)}</p>
+                  </div>
+                </div>
+
+                <div class="collapsible-body ${open ? "" : "hidden"}" style="border-top:1px solid var(--border-soft); padding-top:12px; display:flex; flex-direction:column; gap:12px;">
+                  <ol style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;">${objs}</ol>
+                  <div class="grid-2">
+                    <div class="subcard" style="font-size:13px;">
+                      <strong style="color:var(--success); display:block; margin-bottom:2px;">Rewards &amp; Unlocks</strong>
+                      <span>${esc(m.rewards)}</span>
+                    </div>
+                    <div class="subcard" style="font-size:13px;">
+                      <strong style="color:var(--accent); display:block; margin-bottom:2px;">Pro Tip</strong>
+                      <span style="color:var(--muted);">${esc(m.tips)}</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              ${inlineCalloutAfter(m.id)}
+            `;
+          }).join("")}
+        </div>
+      `).join("") : `<div class="card" style="text-align:center; color:var(--muted);">No missions match your current search/filter.</div>`;
+
+      return `
+        <div class="card no-print" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <div style="flex:1; min-width:220px;">
+              <input id="mission-search" class="search-input" type="search" value="${esc(state.searchQuery)}" placeholder="Search missions, map markers, codes (0420, 7700), items, or characters..." />
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button id="expand-all-btn" type="button" class="btn btn-sm">Expand All</button>
+              <button id="collapse-all-btn" type="button" class="btn btn-sm">Collapse All</button>
+            </div>
+          </div>
+          <div class="tab-strip">
+            ${filters.map(f => `<button type="button" data-filter="${f.id}" class="filter-pill ${state.missionFilter === f.id ? "active" : ""}">${esc(f.label)}</button>`).join("")}
+          </div>
+        </div>
+        ${bodyHtml}
+      `;
+    }
+
+    function renderMissables() {
+      return `
+        <div class="card" style="font-size:13px; color:var(--muted);">
+          <strong style="color:var(--text);">Chronological Expiration Audit:</strong> Nothing in Chapter 1 locks out any Platinum trophy <em>except possibly Meditation #1 if skipped</em>, but missing these gates permanently costs you unique weapons, cash, house lore magazines, relationship hearts, and side stories. Clear each gate before crossing its trigger mission.
+        </div>
+        ${CUTOFFS.map(g => {
+          const doneCnt = g.items.filter(i => state.checked[i.id]).length;
+          const bColor = g.severity === "critical" ? "var(--error)" : (g.severity === "high" ? "var(--warning)" : "var(--accent)");
+          return `
+            <section id="gate-${g.id}" class="card" style="border-left: 4px solid ${bColor}; display:flex; flex-direction:column; gap:10px;">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+                <div>
+                  <h3 style="margin:0; font-size:16px; font-weight:800;">${esc(g.gate)}</h3>
+                  <div style="font-size:12px; color:var(--muted);">Deadline: <strong style="color:${bColor};">${esc(g.deadline)}</strong></div>
+                </div>
+                <span class="mono tabular-nums badge" style="background-color:var(--surface-2); border-color:var(--border-soft);">${doneCnt} / ${g.items.length}</span>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                ${g.items.map(i => {
+                  const done = !!state.checked[i.id];
+                  return `
+                    <label class="check-row">
+                      <input type="checkbox" data-check="${i.id}" ${done ? "checked" : ""} />
+                      <span class="${done ? "done-text" : ""}" style="font-size:14px;">${esc(i.label)}</span>
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+            </section>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function renderSideQuests() {
+      return SIDE_QUESTS.map(sq => {
+        const doneCnt = sq.parts.filter(p => state.checked[p.id]).length;
+        return `
+          <section class="card" style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:8px; border-bottom:1px solid var(--border-soft); padding-bottom:10px;">
+              <div style="display:flex; flex-direction:column; gap:4px;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                  <h3 style="margin:0; font-size:16px; font-weight:800;">${esc(sq.title)}</h3>
+                  <span class="badge" style="${badgeStyle(sq.tag.includes("MISSABLE") ? "Missable Loot" : "Trophy")}">${esc(sq.tag)}</span>
+                </div>
+                <div style="font-size:12px; color:var(--muted);">${esc(sq.trophyNote)}</div>
+              </div>
+              <span class="mono tabular-nums badge" style="background-color:var(--surface-2); border-color:var(--border-soft);">${doneCnt} / ${sq.parts.length}</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${sq.parts.map(p => {
+                const done = !!state.checked[p.id];
+                return `
+                  <label class="check-row">
+                    <input type="checkbox" data-check="${p.id}" ${done ? "checked" : ""} />
+                    <div style="display:flex; flex-direction:column; gap:4px; min-width:0;">
+                      <div style="font-size:14px; font-weight:700;" class="${done ? "done-text" : ""}">${esc(p.name)}</div>
+                      <div style="font-size:13px; color:var(--muted);">${esc(p.steps)}</div>
+                      <div style="font-size:12px; font-weight:700; color:var(--success);">Reward: ${esc(p.reward)}</div>
+                    </div>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function renderArsenal() {
+      const codesHtml = CODES.map(c => `
+        <tr>
+          <td class="mono" style="font-weight:800; font-size:15px; color:var(--accent); white-space:nowrap;">${esc(c.code)}</td>
+          <td style="font-weight:700;">${esc(c.target)}</td>
+          <td style="color:var(--muted);">${esc(c.source)}</td>
+        </tr>
+      `).join("");
+
+      const weaponsHtml = WEAPONS.map(w => {
+        const done = !!state.checked[w.id];
+        return `
+          <label class="check-row">
+            <input type="checkbox" data-check="${w.id}" ${done ? "checked" : ""} />
+            <div style="display:flex; flex-direction:column; gap:4px; min-width:0;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                <span style="font-size:14px; font-weight:700;" class="${done ? "done-text" : ""}">${esc(w.name)}</span>
+                <span class="badge" style="${badgeStyle("Choice")}">${esc(w.type)}</span>
+                ${w.missable ? `<span class="badge" style="${badgeStyle("Missable Weapon")}">MISSABLE</span>` : ""}
+              </div>
+              <div style="font-size:12px;"><strong>Location:</strong> ${esc(w.location)}</div>
+              <div style="font-size:12px; color:var(--muted);">${esc(w.notes)}</div>
+            </div>
+          </label>
+        `;
+      }).join("");
+
+      const hideoutsHtml = HIDEOUTS.map(h => {
+        const done = !!state.checked[h.id];
+        return `
+          <div class="subcard" style="display:flex; flex-direction:column; gap:8px;">
+            <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer;">
+              <input type="checkbox" data-check="${h.id}" ${done ? "checked" : ""} />
+              <div style="flex:1;">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px;">
+                  <strong style="font-size:14px;" class="${done ? "done-text" : ""}">${esc(h.name)}</strong>
+                  <span class="mono" style="font-size:13px; font-weight:700; color:var(--success);">${esc(h.payout)}</span>
+                </div>
+                <div style="font-size:12px; font-weight:700; color:var(--warning);">${esc(h.security)}</div>
+              </div>
+            </label>
+            <ul style="margin:0; padding-left:34px; font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:3px;">
+              ${h.keyValuables.map(v => `<li>${esc(v)}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+      }).join("");
+
+      const colHtml = COLLECTIBLES_CH1.map(c => {
+        const done = !!state.checked[c.id];
+        return `
+          <label class="check-row">
+            <input type="checkbox" data-check="${c.id}" ${done ? "checked" : ""} />
+            <div style="display:flex; flex-direction:column; gap:3px;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                <span style="font-size:13px; font-weight:700;" class="${done ? "done-text" : ""}">${esc(c.title)}</span>
+                <span class="badge" style="${badgeStyle(c.cat.includes("MISSABLE") ? "Missable Loot" : "Default")}">${esc(c.cat)}</span>
+              </div>
+              <div style="font-size:12px; color:var(--muted);">${esc(c.where)}</div>
+            </div>
+          </label>
+        `;
+      }).join("");
+
+      const fishHtml = FISHING_KEYS.map(f => `
+        <tr>
+          <td style="font-weight:700; white-space:nowrap;">${esc(f.area)}</td>
+          <td style="color:var(--muted);">${esc(f.species)}</td>
+        </tr>
+      `).join("");
+
+      return `
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <h2 style="margin:0; font-size:18px; font-weight:800;">Chapter 1 Safe, Keypad &amp; Secret Codes</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Code</th><th>Door / Safe</th><th>Where Obtained</th></tr></thead>
+              <tbody>${codesHtml}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <h2 style="margin:0; font-size:18px; font-weight:800;">Free Chapter 1 Unique &amp; Early Weapons</h2>
+            <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">Unique weapon variants carry over past the Tourist Trap Point of No Return and stay permanently unlocked in Weapon Lockers.</p>
+          </div>
+          <div class="grid-2">${weaponsHtml}</div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <h2 style="margin:0; font-size:18px; font-weight:800;">Kingfishers Illegal Operations (Grassrivers Gang Hideouts)</h2>
+            <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">Found under Map &rarr; Robberies &rarr; Illegal Operations &rarr; Kingfishers. Collect EVERY Key Valuable to clear each site (counts toward 39/39 Gang Operations &amp; <em>Pest Control</em> trophy). Fence cocaine to Donnie before <em>Swamped</em>!</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">${hideoutsHtml}</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+            <h2 style="margin:0; font-size:17px; font-weight:800;">Keys &amp; Mariana County Early Collectibles</h2>
+            <div style="display:flex; flex-direction:column; gap:8px;">${colHtml}</div>
+          </div>
+          <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+            <div>
+              <h2 style="margin:0; font-size:17px; font-weight:800;">Keys &amp; Grassrivers Fishing Hotspots</h2>
+              <p style="margin:4px 0 0; font-size:12px; color:var(--muted);">Cast with Focus active to see white surface ripples; match lures bought at Chuck's Tackle &amp; Shot for larger species.</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Region</th><th>Species</th></tr></thead>
+                <tbody>${fishHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSystems() {
+      const levelsHtml = RELATIONSHIP_LEVELS.map(l => `
+        <div class="subcard">
+          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
+            <span>${esc(l.name)}</span>
+            <span class="mono" style="color:var(--rose);">${esc(l.tier)}</span>
+          </div>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px;">${esc(l.effect)}</div>
+        </div>
+      `).join("");
+
+      const relGainHtml = RELATIONSHIP_ACTIONS.filter(r => r.type === "gain").map(r => {
+        const done = !!state.checked[r.id];
+        return `
+          <label class="check-row">
+            <input type="checkbox" data-check="${r.id}" ${done ? "checked" : ""} />
+            <div style="font-size:13px;">
+              <strong style="color:var(--rose);">[${esc(r.when)}]</strong>
+              <span class="${done ? "done-text" : ""}"> ${esc(r.action)}</span>
+            </div>
+          </label>
+        `;
+      }).join("");
+
+      const relLossHtml = RELATIONSHIP_ACTIONS.filter(r => r.type === "loss").map(r => `
+        <li class="callout" style="background-color: color-mix(in srgb, var(--error) 10%, transparent); border-color: color-mix(in srgb, var(--error) 35%, transparent);">
+          <strong style="color:var(--error);">[${esc(r.when)}]</strong> ${esc(r.action)}
+        </li>
+      `).join("");
+
+      const profHtml = CRIMINAL_PROFILES.map(p => `
+        <tr>
+          <td style="font-weight:800; white-space:nowrap; color:${p.level === "Irredeemable" || p.level === "Psycho" ? "var(--error)" : "var(--text)"};">${esc(p.level)}</td>
+          <td style="color:var(--muted);">${esc(p.focus)}</td>
+          <td style="color:var(--muted);">${esc(p.cops)}</td>
+          <td style="font-weight:700; color:${p.surrender === "NO" ? "var(--error)" : "var(--success)"};">${esc(p.surrender)}</td>
+          <td style="color:var(--muted);">${esc(p.reversible)}</td>
+        </tr>
+      `).join("");
+
+      const choicesHtml = CHOICES.map(c => `
+        <tr>
+          <td style="font-weight:700; white-space:nowrap;">${esc(c.mission)}</td>
+          <td style="color:var(--accent);">${esc(c.prompt)}</td>
+          <td style="color:var(--muted);">${esc(c.impact)}</td>
+        </tr>
+      `).join("");
+
+      const buckHtml = BUCKME_TIERS.map(b => `
+        <tr>
+          <td style="font-weight:700; white-space:nowrap;">${esc(b.tier)}</td>
+          <td class="mono" style="color:var(--success); white-space:nowrap;">${esc(b.savings)}</td>
+          <td class="mono" style="white-space:nowrap;">${esc(b.checkingCap)}</td>
+          <td style="color:var(--muted);">${esc(b.perk)}</td>
+        </tr>
+      `).join("");
+
+      const fenceHtml = FENCES.map(f => `
+        <tr>
+          <td style="font-weight:800; white-space:nowrap;">${esc(f.name)}</td>
+          <td style="color:var(--muted);">${esc(f.area)}</td>
+          <td style="color:var(--warning);">${esc(f.window)}</td>
+          <td>${esc(f.narc)}</td>
+          <td style="color:var(--muted);">${esc(f.jew)} / ${esc(f.bills)}</td>
+          <td style="color:var(--muted);">${esc(f.pay)}</td>
+        </tr>
+      `).join("");
+
+      return `
+        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <h2 style="margin:0; font-size:18px; font-weight:800;">Jason &amp; Lucia Relationship Matrix</h2>
+            <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">Check status under Pause &rarr; Jason &amp; Lucia. Relationship carries across Chapter 1 — complete all 12 heart gains to start Chapter 2 at <strong>Crazy in Love (3/4)</strong>.</p>
+          </div>
+          <div class="grid-4">${levelsHtml}</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <h3 style="margin:0; font-size:15px; font-weight:800;">All 12 Chapter 1 Heart Gains</h3>
+            <div class="grid-2">${relGainHtml}</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <h3 style="margin:0; font-size:15px; font-weight:800; color:var(--error);">Heart Losses to Avoid</h3>
+            <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;">${relLossHtml}</ul>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <h2 style="margin:0; font-size:18px; font-weight:800;">Criminal Profile 5-Tier System</h2>
+            <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">Separate for Jason &amp; Lucia (hold Right D-pad for quick portrait icon; L1/LB &rarr; Jason &amp; Lucia for full rating). Scripted mission kills and genuine self-defense are ignored; wound limbs non-lethally to stay <strong>Professional</strong>.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tier</th><th>Focus Earns From</th><th>Police</th><th>Surrender?</th><th>Way Out?</th></tr></thead>
+              <tbody>${profHtml}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <h2 style="margin:0; font-size:18px; font-weight:800;">All Chapter 1 Choices &amp; Consequences</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Mission</th><th>Choice</th><th>Consequence</th></tr></thead>
+              <tbody>${choicesHtml}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+            <h2 style="margin:0; font-size:17px; font-weight:800;">BuckMe Banking &amp; Family Savings Tiers</h2>
+            <p style="margin:0; font-size:12px; color:var(--muted);">Vendors take pocket cash up to $999 and pull from BuckMe at $1,000+ (with $0 pocket cash, everything pulls safely from BuckMe). Family Savings cannot be withdrawn, so hit <strong>$5,000</strong> before <em>Tourist Trap</em>!</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Tier</th><th>Goal</th><th>Checking Cap</th><th>Perk</th></tr></thead>
+                <tbody>${buckHtml}</tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+            <h2 style="margin:0; font-size:17px; font-weight:800;">Chapter 1 &amp; Early Story Fence Economy</h2>
+            <p style="margin:0; font-size:12px; color:var(--muted);">Sell narcotics to Donnie before <em>Swamped</em>. Hold Jewelry and Marked Bills until Vice City (Ch 3) if possible — early fences pay Very Low.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Fence</th><th>Area</th><th>Window</th><th>Narcotics</th><th>Jewel / Bills</th><th>Payout</th></tr></thead>
+                <tbody>${fenceHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCompletion100() {
+      const trophiesHtml = TROPHIES_CH1.map(t => {
+        const done = !!state.checked[t.id];
+        return `
+          <label class="check-row">
+            <input type="checkbox" data-check="${t.id}" ${done ? "checked" : ""} />
+            <div style="display:flex; flex-direction:column; gap:3px;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                <span style="font-size:14px; font-weight:700;" class="${done ? "done-text" : ""}">${esc(t.name)}</span>
+                <span class="badge" style="${badgeStyle("Trophy")}">${esc(t.tier)}</span>
+              </div>
+              <div style="font-size:12px; color:var(--muted);">${esc(t.how)}</div>
+            </div>
+          </label>
+        `;
+      }).join("");
+
+      const cats = ["Story & Tasks", "Exploration & Activities", "Discovery"];
+      const reqsHtml = cats.map(cat => {
+        const rows = COMPLETION_100.filter(r => r.cat === cat);
+        const doneCnt = rows.filter(r => state.checked[r.id]).length;
+        return `
+          <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-soft); padding-bottom:8px;">
+              <h3 style="margin:0; font-size:16px; font-weight:800;">${esc(cat)} (${rows.length})</h3>
+              <span class="mono tabular-nums" style="font-size:13px; font-weight:700; color:var(--accent);">${doneCnt} / ${rows.length}</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th style="width:42px;">Done</th><th>100% Requirement</th><th>Chapter 1 Head-Start Action</th></tr></thead>
+                <tbody>
+                  ${rows.map(r => {
+                    const done = !!state.checked[r.id];
+                    return `
+                      <tr>
+                        <td><input type="checkbox" data-check="${r.id}" ${done ? "checked" : ""} aria-label="${esc(r.req)}" /></td>
+                        <td style="font-weight:700;" class="${done ? "done-text" : ""}">${esc(r.req)}</td>
+                        <td style="color:var(--muted);">${esc(r.ch1)}</td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <h2 style="margin:0; font-size:18px; font-weight:800;">Chapter 1 Trophies &amp; Early Progress Milestones</h2>
+            <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">All 55 trophies are offline-only (0 online trophies). Only <em>Positive Mental Attitude</em> has a Ch 1 missable caution (Meditation #1).</p>
+          </div>
+          <div class="grid-2">${trophiesHtml}</div>
+        </div>
+
+        <div class="card" style="font-size:13px; color:var(--muted);">
+          <strong style="color:var(--text);">A Long Road (Full 35-Requirement 100% Checklist):</strong> The in-game 100% checklist reveals after finishing the story, but every action you complete during Chapter 1 counts automatically! Use the right column to knock out huge early chunks in the Keys &amp; Grassrivers.
+        </div>
+
+        ${reqsHtml}
+      `;
+    }
+
+    // ==================== MAIN RENDER & EVENTS ====================
+
+    function render() {
+      updateShell();
+      renderDrawer();
+      const container = document.getElementById("main-content");
+      switch (state.activeTab) {
+        case "overview": container.innerHTML = renderOverview(); break;
+        case "walkthrough": container.innerHTML = renderWalkthrough(); break;
+        case "missables": container.innerHTML = renderMissables(); break;
+        case "sidequests": container.innerHTML = renderSideQuests(); break;
+        case "arsenal": container.innerHTML = renderArsenal(); break;
+        case "systems": container.innerHTML = renderSystems(); break;
+        case "completion100": container.innerHTML = renderCompletion100(); break;
+        default: container.innerHTML = renderOverview();
+      }
+      bindDynamicEvents();
+    }
+
+    function bindDynamicEvents() {
+      document.querySelectorAll("[data-tab]").forEach(btn => {
+        btn.addEventListener("click", function () {
+          state.activeTab = btn.getAttribute("data-tab");
+          state.confirmReset = false;
+          saveState();
+          render();
+          if (typeof window.scrollTo === "function") window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      document.querySelectorAll("[data-theme-set]").forEach(btn => {
+        btn.addEventListener("click", function () {
+          state.theme = btn.getAttribute("data-theme-set");
+          saveState();
+          updateShell();
+        });
+      });
+
+      const jumpMissionBtn = document.getElementById("jump-next-mission");
+      if (jumpMissionBtn) {
+        jumpMissionBtn.addEventListener("click", function () {
+          const mid = jumpMissionBtn.getAttribute("data-jump-mission");
+          state.activeTab = "walkthrough";
+          state.missionFilter = "all";
+          state.searchQuery = "";
+          state.expandedMissions[mid] = true;
+          saveState();
+          render();
+          const el = document.getElementById("mission-" + mid);
+          if (el && typeof el.scrollIntoView === "function") {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      }
+
+      document.querySelectorAll("[data-mark-next]").forEach(btn => {
+        btn.addEventListener("click", function () {
+          const mid = btn.getAttribute("data-mark-next");
+          state.checked[mid] = true;
+          saveState();
+          render();
+        });
+      });
+
+      const jumpCutoffBtn = document.getElementById("jump-cutoff-btn");
+      if (jumpCutoffBtn) {
+        jumpCutoffBtn.addEventListener("click", function () {
+          const gid = jumpCutoffBtn.getAttribute("data-jump-gate");
+          state.activeTab = "missables";
+          saveState();
+          render();
+          const el = document.getElementById("gate-" + gid);
+          if (el && typeof el.scrollIntoView === "function") {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      }
+
+      const searchInput = document.getElementById("mission-search");
+      if (searchInput) {
+        searchInput.addEventListener("input", function (e) {
+          state.searchQuery = e.target.value;
+          saveState();
+          render();
+          const newInput = document.getElementById("mission-search");
+          if (newInput) {
+            newInput.focus();
+            newInput.setSelectionRange(newInput.value.length, newInput.value.length);
+          }
+        });
+      }
+
+      const expAll = document.getElementById("expand-all-btn");
+      if (expAll) {
+        expAll.addEventListener("click", function () {
+          MISSIONS.forEach(m => { state.expandedMissions[m.id] = true; });
+          saveState();
+          render();
+        });
+      }
+
+      const colAll = document.getElementById("collapse-all-btn");
+      if (colAll) {
+        colAll.addEventListener("click", function () {
+          state.expandedMissions = {};
+          saveState();
+          render();
+        });
+      }
+
+      document.querySelectorAll("[data-filter]").forEach(btn => {
+        btn.addEventListener("click", function () {
+          state.missionFilter = btn.getAttribute("data-filter");
+          saveState();
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-toggle-mission]").forEach(btn => {
+        btn.addEventListener("click", function () {
+          const id = btn.getAttribute("data-toggle-mission");
+          state.expandedMissions[id] = !state.expandedMissions[id];
+          saveState();
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-check]").forEach(cb => {
+        cb.addEventListener("change", function () {
+          const id = cb.getAttribute("data-check");
+          if (cb.checked) state.checked[id] = true;
+          else delete state.checked[id];
+          saveState();
+          render();
+        });
+      });
+
+      document.querySelectorAll(".spoiler-mask").forEach(sp => {
+        sp.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          sp.classList.toggle("revealed");
+        });
+      });
+
+      document.querySelectorAll("[data-copy-code]").forEach(btn => {
+        btn.addEventListener("click", function () {
+          const code = btn.getAttribute("data-copy-code");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).catch(function () {});
+          }
+          btn.textContent = "Copied!";
+          setTimeout(function () { btn.textContent = "Copy"; }, 1200);
+        });
+      });
+    }
+
+    // Static global event bindings
+    document.getElementById("mobile-settings-btn").addEventListener("click", function () {
+      document.getElementById("mobile-tools-drawer").classList.toggle("hidden");
+    });
+
+    function openDrawer() {
+      state.drawerOpen = true;
+      renderDrawer();
+      bindDynamicEvents();
+    }
+    function closeDrawer() {
+      state.drawerOpen = false;
+      renderDrawer();
+    }
+
+    document.getElementById("mobile-codes-btn").addEventListener("click", openDrawer);
+    document.getElementById("rail-codes-btn").addEventListener("click", openDrawer);
+    document.getElementById("close-drawer-btn").addEventListener("click", closeDrawer);
+    document.getElementById("codes-drawer").addEventListener("click", function (e) {
+      if (e.target === this) closeDrawer();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && state.drawerOpen) closeDrawer();
+    });
+
+    document.querySelectorAll(".js-spoiler-btn").forEach(btn => {
+      btn.addEventListener("click", function () {
+        state.spoilerSafe = !state.spoilerSafe;
+        saveState();
+        updateShell();
+      });
+    });
+
+    document.querySelectorAll(".js-export-btn").forEach(btn => {
+      btn.addEventListener("click", function () {
+        const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), checked: state.checked }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "gta_vi_ch1_progress.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showBanner("Exported Chapter 1 progress JSON.", "success");
+      });
+    });
+
+    document.querySelectorAll(".js-import-input").forEach(inp => {
+      inp.addEventListener("change", function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const data = JSON.parse(String(reader.result));
+            if (!data || typeof data.checked !== "object") throw new Error("Invalid format");
+            state.checked = data.checked;
+            saveState();
+            render();
+            showBanner("Imported progress backup successfully.", "success");
+          } catch (err) {
+            showBanner("Could not import JSON: invalid backup structure.", "error");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+    });
+
+    document.querySelectorAll(".js-print-btn").forEach(btn => {
+      btn.addEventListener("click", function () {
+        window.print();
+      });
+    });
+
+    document.querySelectorAll(".js-reset-btn").forEach(btn => {
+      btn.addEventListener("click", function () {
+        if (!state.confirmReset) {
+          state.confirmReset = true;
+          updateShell();
+          return;
+        }
+        state.checked = {};
+        state.confirmReset = false;
+        saveState();
+        render();
+        showBanner("All Chapter 1 checklist items reset.", "success");
+      });
+    });
+
+    // Offline PWA Service Worker registration
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
+    }
+
+    render();
+  })();
+  </script>
+</body>
+</html>

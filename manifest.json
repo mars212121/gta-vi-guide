@@ -1,0 +1,19 @@
+{
+  "name": "GTA VI — Chapter 1 100% Companion",
+  "short_name": "GTA VI Ch.1",
+  "description": "Tablet-optimized 100% walkthrough, missables tracker, safe codes & checklists for GTA VI Chapter 1: Just Like Paradise.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0e17",
+  "theme_color": "#0b0e17",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
